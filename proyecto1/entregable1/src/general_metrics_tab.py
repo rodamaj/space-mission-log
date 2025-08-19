@@ -5,9 +5,9 @@ from tkinter import ttk
 class GeneralMetricsTab(AppTab):
     def __init__(self, parent):
         super().__init__(parent, "Métricas generales")
-        self.set_content()
+        self.__set_content()
 
-    def set_content(self):
+    def __set_content(self):
         self.general_metrics_treeview = ttk.Treeview(
             self.frame, columns=("valor", "cambio"), show="tree headings", height=6
         )

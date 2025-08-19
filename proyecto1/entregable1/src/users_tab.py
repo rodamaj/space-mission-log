@@ -5,9 +5,9 @@ from tkinter import ttk
 class UsersTab(AppTab):
     def __init__(self, parent):
         super().__init__(parent, "Usuarios")
-        self.set_content()
+        self.__set_content()
 
-    def set_content(self):
+    def __set_content(self):
         # top frame for the combobox
         top_frame = ttk.Frame(self.frame)
         top_frame.pack(fill="x", padx=10, pady=(10, 5))

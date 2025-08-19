@@ -16,14 +16,14 @@ class MissionsApp:
         # picker size
         self.root.geometry("800x200")
         # launch picker
-        FileSelectorWindow(self.root, self.continue_to_gui)
+        FileSelectorWindow(self.root, self.__continue_to_gui)
 
-    def continue_to_gui(self, file=None):
+    def __continue_to_gui(self, file=None):
         print(f"Archivo seleccionado: {file}")
         self.root.withdraw()
-        self.set_main_window()
+        self.__set_main_window()
 
-    def set_main_window(self):
+    def __set_main_window(self):
         main_window = tk.Toplevel(self.root)
         main_window.title("Análisis de Misiones")
         # main window initial size
@@ -45,4 +45,5 @@ class MissionsApp:
         self.root.destroy()
 
     def run(self):
+        """Run the application"""
         self.root.mainloop()

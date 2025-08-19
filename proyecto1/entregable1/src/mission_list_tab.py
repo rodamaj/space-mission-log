@@ -5,9 +5,9 @@ from tkinter import ttk
 class MissionListTab(AppTab):
     def __init__(self, parent):
         super().__init__(parent, "Lista de misiones")
-        self.set_content()
+        self.__set_content()
 
-    def set_content(self):
+    def __set_content(self):
         # set the hierarchical treeview
         self.tree_misiones = ttk.Treeview(
             self.frame, columns=("fecha",), show="tree headings"

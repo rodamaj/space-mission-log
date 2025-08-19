@@ -7,9 +7,9 @@ class FileSelectorWindow:
         self.input_filename = tk.StringVar()
         self.on_close = on_close
 
-        self.set_content(root)
+        self.__set_content(root)
 
-    def set_content(self, window):
+    def __set_content(self, window):
         """Creates file selector in the window"""
 
         file_frame = ttk.Frame(window)
@@ -20,9 +20,9 @@ class FileSelectorWindow:
             side="left", padx=5, fill="x", expand=True
         )
 
-        ttk.Button(file_frame, text="Examinar...", command=self.select_input_file).pack(
-            side="right"
-        )
+        ttk.Button(
+            file_frame, text="Examinar...", command=self.__select_input_file
+        ).pack(side="right")
 
         # TODO: remove continue feature in next deliverable
         continue_frame = ttk.Frame(window)
@@ -37,7 +37,7 @@ class FileSelectorWindow:
             command=self.on_close,
         ).pack(side="bottom")
 
-    def select_input_file(self):
+    def __select_input_file(self):
         """Open dialog to select an input file"""
 
         file = filedialog.askopenfilename(
