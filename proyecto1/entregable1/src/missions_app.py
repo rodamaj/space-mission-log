@@ -1,5 +1,5 @@
 import tkinter as tk
-from app_notebook import AppNotebook
+from app_tab_handler import AppTabHandler
 from general_tab import GeneralTab
 from mission_list_tab import MissionListTab
 from users_tab import UsersTab
@@ -16,18 +16,10 @@ class MissionsApp:
         # initial 800x600 size
         self.root.geometry("800x600")
 
-        # notebook handles tabs
-        self.notebook = self.create_app_notebook()
-
-    def create_app_notebook(self):
-        notebook = AppNotebook(self.root)
-        notebook.add_tab(GeneralTab(notebook))
-        notebook.add_tab(MissionListTab(notebook))
-        notebook.add_tab(UsersTab(notebook))
-        notebook.add_tab(ChartTab(notebook))
-        notebook.add_tab(ResourcesTab(notebook))
-        notebook.add_tab(FilterTab(notebook))
-        return notebook
+        self.tab_handler = AppTabHandler(self.root)
+        self.tab_handler.set_tabs(
+            [GeneralTab, MissionListTab, UsersTab, ChartTab, ResourcesTab, FilterTab]
+        )
 
     def run(self):
         self.root.mainloop()
