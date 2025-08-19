@@ -1,6 +1,7 @@
 # libreria para la interfaz en python
 import tkinter as tk
 from tkinter import ttk
+from tkinter import ttk, filedialog
 
 ## clase que contiene titulos, medidas y detalles de la interfaz basica
 class MisionesApp:
@@ -9,6 +10,9 @@ class MisionesApp:
         self.root.title("Análisis de Misiones")
         # el size inicial sera de 800x600 pero la interfaz sera responsive
         self.root.geometry("800x600")
+        
+        # Inicializar variables
+        self.inputFile = tk.StringVar()
         
         # Crear el notebook (pestañas)
         self.notebook = ttk.Notebook(root)
@@ -20,12 +24,13 @@ class MisionesApp:
     def create_tabs(self):
         # Lista con los nombres de las pestañas
         tab_names = [
-            "Misiones y Fechas",
-            "Misiones por Usuario", 
-            "Gráfico de Resultados",
-            "Top Recursos",
-            "Filtros Interdependientes",
-            "Extra"
+            "General",
+            "Fechas y horas",
+            "Usuarios", 
+            "Misiones y objetivos",
+            "Recursos utilizados",
+            "Resultados",
+            "Notas"
         ]
         
         # Crear cada pestaña como un Frame vacío
@@ -41,12 +46,65 @@ class MisionesApp:
             self.tabs[tab_name] = tab_frame
         
         # Agregar contenido específico a las pestañas
+        self.setup_General()
         self.setup_misiones_fechas()
         self.setup_misiones_usuario()
-    
+    def setup_General(self):
+        frame = self.tabs["General"]
+        
+        # Crear selector de archivo
+        self.create_file_selector(frame)
+        
+        self.tree_metricasGeneral = ttk.Treeview(frame, columns=('valor', 'cambio'), show='tree headings', height=6)
+        self.tree_metricasGeneral.pack(fill='x', padx=10, pady=(10, 5))
+        
+        # Configurar headers
+        self.tree_metricasGeneral.heading('#0', text="Métrica")
+        self.tree_metricasGeneral.heading('valor', text="Total")
+        self.tree_metricasGeneral.heading('cambio', text="Porcentaje")
+
+        # Configurar columnas (solo las que definiste en columns)
+        self.tree_metricasGeneral.column('#0', width=250)
+        self.tree_metricasGeneral.column('valor', width=100)
+        self.tree_metricasGeneral.column('cambio', width=100)
+
+        # Insertar datos de ejemplo
+        self.tree_metricasGeneral.insert('', 'end', text="Total de usuarios", values=('FALTA', 'FALTA%'))
+        self.tree_metricasGeneral.insert('', 'end', text="Total de usuarios diferentes", values=('FALTA', 'FALTA%'))
+        self.tree_metricasGeneral.insert('', 'end', text="Total de misiones", values=('FALTA', 'FALTA%'))
+        self.tree_metricasGeneral.insert('', 'end', text="Total de éxitos", values=('FALTA', 'FALTA%'))
+        self.tree_metricasGeneral.insert('', 'end', text="Total de fracasos", values=('FALTA', 'FALTA%'))
+
+    def create_file_selector(self, frame):
+        """Crear el selector de archivo en la pestaña"""
+        frameFile = ttk.Frame(frame)
+        frameFile.pack(fill='x', padx=10, pady=(5, 10))
+
+        ttk.Label(frameFile, text="Archivo:").pack(side='left')
+        entryFile = ttk.Entry(frameFile, textvariable=self.inputFile, width=50)
+        entryFile.pack(side='left', padx=5, fill='x', expand=True)
+        btnExaminate = ttk.Button(frameFile, text="Examinar...", command=self.selectInputFile)
+        btnExaminate.pack(side='right')
+
+    def selectInputFile(self):
+        """Abrir diálogo para seleccionar archivo"""
+        file = filedialog.askopenfilename(
+            title="Seleccione el archivo de entrada",
+            filetypes=[
+                ("Archivos de texto", "*.txt"),
+                ("Todos los archivos", "*.*")
+            ]
+        )
+        if file:
+            self.inputFile.set(file)
+            print(f"Archivo seleccionado: {file}")
+
+
+
+        
     def setup_misiones_fechas(self):
-        """Configurar contenido de la pestaña Misiones y Fechas"""
-        frame = self.tabs["Misiones y Fechas"]
+        """Configurar contenido de la pestaña Fechas y horas"""
+        frame = self.tabs["Fechas y horas"]
         
         # Crear el Treeview jerárquico
         self.tree_misiones = ttk.Treeview(frame, columns=('fecha',), show='tree headings')
@@ -79,8 +137,8 @@ class MisionesApp:
     # La idea es utilizar arboles para ir mostrando las subcategorias acorde a la categoria de orden
     # superior a la que pertenecen
     def setup_misiones_usuario(self):
-        """Configurar contenido de la pestaña Misiones por Usuario"""
-        frame = self.tabs["Misiones por Usuario"]
+        """Configurar contenido de la pestaña Usuarios"""
+        frame = self.tabs["Usuarios"]
         
         # Frame superior para el combobox
         top_frame = ttk.Frame(frame)
