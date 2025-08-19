@@ -13,8 +13,8 @@ class MissionsApp:
         self.root = tk.Tk()
         self.root.title("Análisis de Misiones")
 
-        # initial 800x600 size
-        self.root.geometry("800x600")
+        # initial 1000x600 size
+        self.root.geometry("1000x600")
 
         self.tab_handler = AppTabHandler(self.root)
         self.tab_handler.set_tabs(

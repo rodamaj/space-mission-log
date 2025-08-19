@@ -4,7 +4,7 @@ from tkinter import ttk
 
 class UsersTab(AppTab):
     def __init__(self, parent):
-        super().__init__(parent, "b. Usuarios")
+        super().__init__(parent, "Usuarios")
         self.set_content()
 
     def set_content(self):

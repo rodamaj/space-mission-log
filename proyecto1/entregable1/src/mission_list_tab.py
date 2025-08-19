@@ -4,7 +4,7 @@ from tkinter import ttk
 
 class MissionListTab(AppTab):
     def __init__(self, parent):
-        super().__init__(parent, "a. Lista de misiones")
+        super().__init__(parent, "Lista de misiones")
         self.set_content()
 
     def set_content(self):

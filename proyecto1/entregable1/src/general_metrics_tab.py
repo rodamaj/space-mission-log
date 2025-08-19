@@ -5,7 +5,7 @@ from tkinter import ttk, filedialog
 
 class GeneralMetricsTab(AppTab):
     def __init__(self, parent):
-        super().__init__(parent, "f. Métricas generales")
+        super().__init__(parent, "Métricas generales")
         self.input_file = tk.StringVar()
         self.set_content()
 
