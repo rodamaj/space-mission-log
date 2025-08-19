@@ -1,0 +1,15 @@
+# bytecode Python files
+__pycache__/
+*.pyc
+
+# virtual environments
+venv/
+.env/
+
+# vs code settings
+.vscode/
+
+# temp editor files
+*.swp
+*.swo
+.DS_Store
