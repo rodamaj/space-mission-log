@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
 from tkinter import ttk, filedialog
+from app_notebook import AppNotebook
 
 
 class MissionsApp:
@@ -13,9 +14,8 @@ class MissionsApp:
         # Inicializar variables
         self.inputFile = tk.StringVar()
 
-        # Crear el notebook (pestañas)
-        self.notebook = ttk.Notebook(self.root)
-        self.notebook.pack(fill="both", expand=True, padx=10, pady=10)
+        # notebook handles tabs
+        self.notebook = AppNotebook(self.root)
 
         # Crear las 6 pestañas
         self.create_tabs()
@@ -35,17 +35,8 @@ class MissionsApp:
             "Notas",
         ]
 
-        # Crear cada pestaña como un Frame vacío
-        self.tabs = {}
         for tab_name in tab_names:
-            # Crear frame para la pestaña
-            tab_frame = ttk.Frame(self.notebook)
-
-            # Agregar la pestaña al notebook
-            self.notebook.add(tab_frame, text=tab_name)
-
-            # Guardar referencia al frame
-            self.tabs[tab_name] = tab_frame
+            self.notebook.add_tab(tab_name)
 
         # Agregar contenido específico a las pestañas
         self.setup_General()
@@ -53,7 +44,7 @@ class MissionsApp:
         self.setup_misiones_usuario()
 
     def setup_General(self):
-        frame = self.tabs["General"]
+        frame = self.notebook.get_tab("General")
 
         # Crear selector de archivo
         self.create_file_selector(frame)
@@ -115,7 +106,7 @@ class MissionsApp:
 
     def setup_misiones_fechas(self):
         """Configurar contenido de la pestaña Fechas y horas"""
-        frame = self.tabs["Fechas y horas"]
+        frame = self.notebook.get_tab("Fechas y horas")
 
         # Crear el Treeview jerárquico
         self.tree_misiones = ttk.Treeview(
@@ -165,7 +156,7 @@ class MissionsApp:
     # superior a la que pertenecen
     def setup_misiones_usuario(self):
         """Configurar contenido de la pestaña Usuarios"""
-        frame = self.tabs["Usuarios"]
+        frame = self.notebook.get_tab("Usuarios")
 
         # Frame superior para el combobox
         top_frame = ttk.Frame(frame)
