@@ -8,18 +8,18 @@ class MissionListTab(AppTab):
         self.set_content()
 
     def set_content(self):
-        # Crear el Treeview jerárquico
+        # set the hierarchical treeview
         self.tree_misiones = ttk.Treeview(
             self.frame, columns=("fecha",), show="tree headings"
         )
         self.tree_misiones.heading("#0", text="Misión")
         self.tree_misiones.heading("fecha", text="Fecha")
 
-        # Configurar columnas
+        # configure columns
         self.tree_misiones.column("#0", width=200)
         self.tree_misiones.column("fecha", width=150)
 
-        # TODO(any): esto son datos de ejemplo, hace falta implementar que se lean datos del archivo
+        # set sample data
         mision_alfa = self.tree_misiones.insert(
             "", "end", text="Misión Alfa", values=("",)
         )
@@ -40,13 +40,13 @@ class MissionListTab(AppTab):
         self.tree_misiones.item(mision_alfa, open=True)
         self.tree_misiones.item(mision_beta, open=True)
 
-        # scrollbar para la pestana fechas
+        # a scrollbar for this tab
         scrollbar_misiones = ttk.Scrollbar(
             self.frame, orient="vertical", command=self.tree_misiones.yview
         )
         self.tree_misiones.configure(yscrollcommand=scrollbar_misiones.set)
 
-        # Posicionar widgets
+        # position widgets
         self.tree_misiones.pack(
             side="left", fill="both", expand=True, padx=(10, 0), pady=10
         )

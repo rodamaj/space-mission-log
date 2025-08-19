@@ -1,6 +1,6 @@
 import tkinter as tk
 from app_tab_handler import AppTabHandler
-from general_tab import GeneralTab
+from general_metrics_tab import GeneralMetricsTab
 from mission_list_tab import MissionListTab
 from users_tab import UsersTab
 from chart_tab import ChartTab
@@ -18,7 +18,14 @@ class MissionsApp:
 
         self.tab_handler = AppTabHandler(self.root)
         self.tab_handler.set_tabs(
-            [GeneralTab, MissionListTab, UsersTab, ChartTab, ResourcesTab, FilterTab]
+            [
+                MissionListTab,
+                UsersTab,
+                ChartTab,
+                ResourcesTab,
+                FilterTab,
+                GeneralMetricsTab,
+            ]
         )
 
     def run(self):

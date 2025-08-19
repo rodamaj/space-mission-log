@@ -8,46 +8,48 @@ class UsersTab(AppTab):
         self.set_content()
 
     def set_content(self):
-        # Frame superior para el combobox
+        # top frame for the combobox
         top_frame = ttk.Frame(self.frame)
         top_frame.pack(fill="x", padx=10, pady=(10, 5))
 
-        # Label y Combobox
+        # set label
         ttk.Label(top_frame, text="Seleccionar Usuario:").pack(
             side="left", padx=(0, 10)
         )
-        self.combo_usuarios = ttk.Combobox(
+
+        # set combobox
+        self.user_combobox = ttk.Combobox(
             top_frame,
             values=["Usuario 1", "Usuario 2", "Usuario 3"],
             state="readonly",
             width=20,
         )
-        self.combo_usuarios.pack(side="left")
-        self.combo_usuarios.set("Usuario 1")  # Valor por defecto
+        self.user_combobox.pack(side="left")
+        self.user_combobox.set("Usuario 1")  # default value
 
-        # Frame para el Treeview
+        # set treeview frame
         tree_frame = ttk.Frame(self.frame)
         tree_frame.pack(fill="both", expand=True, padx=10, pady=(5, 10))
 
-        # Treeview para mostrar misiones del usuario
-        self.tree_usuario = ttk.Treeview(
+        # set missions by user treeview
+        self.user_treeview = ttk.Treeview(
             tree_frame, columns=("fecha", "estado"), show="headings"
         )
-        self.tree_usuario.heading("#1", text="Misión")
-        self.tree_usuario.heading("fecha", text="Fecha")
-        self.tree_usuario.heading("estado", text="Estado")
+        self.user_treeview.heading("#1", text="Misión")
+        self.user_treeview.heading("fecha", text="Fecha")
+        self.user_treeview.heading("estado", text="Estado")
 
-        # Configurar columnas
-        self.tree_usuario.column("#1", width=200)
-        self.tree_usuario.column("fecha", width=150)
-        self.tree_usuario.column("estado", width=100)
+        # configure columns
+        self.user_treeview.column("#1", width=200)
+        self.user_treeview.column("fecha", width=150)
+        self.user_treeview.column("estado", width=100)
 
-        # Scrollbar para el treeview de usuario
-        scrollbar_usuario = ttk.Scrollbar(
-            tree_frame, orient="vertical", command=self.tree_usuario.yview
+        # scrollbar for user treeview
+        user_scrollbar = ttk.Scrollbar(
+            tree_frame, orient="vertical", command=self.user_treeview.yview
         )
-        self.tree_usuario.configure(yscrollcommand=scrollbar_usuario.set)
+        self.user_treeview.configure(yscrollcommand=user_scrollbar.set)
 
         # Posicionar treeview y scrollbar
-        self.tree_usuario.pack(side="left", fill="both", expand=True)
-        scrollbar_usuario.pack(side="right", fill="y")
+        self.user_treeview.pack(side="left", fill="both", expand=True)
+        user_scrollbar.pack(side="right", fill="y")
