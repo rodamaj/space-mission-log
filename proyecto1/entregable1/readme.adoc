@@ -1,0 +1,144 @@
+= Entregable 1 - Análisis de Misiones
+:toc:
+:toc-title: Contenido
+:numbered:
+
+== Descripción del Proyecto
+
+Este es el primer entregable del proyecto de análisis de misiones, que incluye:
+
+* **Documento PDF**: Explicación de estructuras de datos para almacenar información del archivo de entrada
+* **Aplicación GUI**: Prototipo básico en Python con interfaz gráfica usando Tkinter
+* **Menú funcional**: Pestañas para diferentes análisis de datos
+* **Visualización**: Gráficos de ejemplo para mostrar capacidades de Python
+
+== Estructura del Proyecto
+
+```
+entregable1/
+├── src/
+│   ├── main.py                    # Punto de entrada de la aplicación
+│   ├── missions_app.py            # Clase principal de la aplicación
+│   ├── app_tab_handler.py         # Manejador de pestañas
+│   ├── general_metrics_tab.py     # Pestaña de métricas generales
+│   ├── mission_list_tab.py        # Pestaña de lista de misiones
+│   ├── users_tab.py               # Pestaña de análisis por usuarios
+│   ├── chart_tab.py               # Pestaña de gráficos
+│   ├── resources_tab.py           # Pestaña de recursos
+│   ├── filter_tab.py              # Pestaña de filtros
+│   ├── file_selector_window.py    # Ventana de selección de archivo
+│   └── app_tab.py                 # Clase base para pestañas
+├── Makefile                       # Automatización de compilación/ejecución
+├── README.md                      # Este archivo
+└── bitacora_misiones_10000.txt    # Archivo de datos de entrada
+```
+
+== Funcionalidades Implementadas
+
+=== Aplicación GUI (Arquitectura Modular)
+
+**Módulos Principales:**
+
+* `main.py` - Punto de entrada único
+
+* `missions_app.py` - Aplicación principal y coordinación
+
+* `file_selector_window.py` - Ventana inicial para selección de archivo
+
+**Módulos de Pestañas:**
+
+1. `general_metrics_tab.py` - **General**: Dashboard con métricas principales
+
+2. `mission_list_tab.py` - **Fechas y horas**: Análisis temporal de misiones  
+
+3. `users_tab.py` - **Usuarios**: Análisis por usuario específico
+
+4. `chart_tab.py` - **Gráficos**: Visualizaciones y gráficos
+
+5. `resources_tab.py` - **Recursos utilizados**: Análisis de recursos
+
+6. `filter_tab.py` - **Filtros**: Filtros interdependientes
+
+7. `app_tab.py` - Clase base abstracta para todas las pestañas
+
+8. `app_tab_handler.py` - Clase centralizada de las pestañas
+
+== Estructuras de Datos Propuestas
+
+
+== Compilación y Ejecución
+
+=== Requisitos del Sistema
+
+* **Python 3.7+** (incluye Tkinter por defecto)
+* **Make** (opcional, para automatización)
+* **Sistema Operativo**: Linux, macOS, Windows
+
+=== Método 1: Usando Makefile (Recomendado)
+
+```bash
+# Ejecutar la aplicación
+make run
+
+# Limpiar archivos temporales
+make clean
+
+# Ver ayuda
+make help
+```
+
+=== Método 2: Ejecución Directa
+
+```bash
+# Desde el directorio del proyecto
+cd entregable1/
+
+# Ejecutar con Python
+python3 src/main.py
+
+# O en sistemas con python como alias
+python src/main.py
+```
+
+=== Método 3: Desde cualquier directorio
+
+```bash
+# Ruta absoluta al archivo
+python3 /ruta/completa/al/proyecto/entregable1/src/main.py
+```
+
+== Uso de la Aplicación
+
+1. **Iniciar aplicación**: Usar cualquiera de los métodos de ejecución
+2. **Seleccionar archivo**: La aplicación abre automáticamente una ventana para seleccionar el archivo de datos
+3. **Interfaz principal**: Tras seleccionar el archivo, se abre la aplicación principal con pestañas
+4. **Navegar pestañas**: Hacer clic en las diferentes pestañas para ver distintos análisis
+5. **Filtrar datos**: Usar los combobox y controles específicos de cada pestaña
+
+== Para el Siguiente Entregable
+
+**Entregable 2: Analizador Léxico**
+
+1. **Implementar analizador léxico completo** que reconozca todos los tokens del archivo de entrada
+2. **Definir gramática de tokens** para el formato de bitácora de misiones
+3. **Crear autómatas finitos** para el reconocimiento de patrones específicos:
+   - Fechas y horas
+   - Identificadores de usuario
+   - Nombres de misiones
+   - Estados de misión
+   - Recursos utilizados
+4. **Manejo de errores léxicos** y reportes de tokens no reconocidos
+5. **Integrar analizador** con la interfaz gráfica existente
+6. **Validación de formato** del archivo de entrada antes del procesamiento
+
+== Creditos
+
+Creditos a:
+
+-
+
+-
+
+- Anthony Sanchez C37331
+
+Por la realizacion de este proyecto.
