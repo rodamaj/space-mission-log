@@ -9,15 +9,18 @@ class ChartTab(AppTab):
         self.__set_content()
 
     def __set_content(self):
-        x = ["A", "B", "C"]
-        y = [10, 6, 12]
+        
+        x = ["pending", "failed", "completed"]
+        y = [10, 4, 12]
+        colors = ['skyblue', 'salmon', 'lightgreen']
+
         fig = Figure(figsize=(10, 8), dpi=100)
         plot1 = fig.add_subplot(111)
 
-        plot1.bar(x, y)
-        plot1.set_title("Gráfico de barras")
-        plot1.set_xlabel("Categorías")
-        plot1.set_ylabel("Valores")
+        plot1.bar(x, y, color=colors)
+        plot1.set_title("Resultados de las misiones")
+        plot1.set_xlabel("Resultados")
+        plot1.set_ylabel("Cantidad")
 
         canvas = FigureCanvasTkAgg(fig, master=self.frame)
         canvas.draw()
