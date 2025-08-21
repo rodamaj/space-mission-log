@@ -1,18 +1,18 @@
-= Entregable 1 - Análisis de Misiones
+= Proyecto 1, Entregable 1 - Análisis de misiones
 :toc:
 :toc-title: Contenido
 :numbered:
 
-== Descripción del Proyecto
+== Descripción del proyecto
 
 Este es el primer entregable del proyecto de análisis de misiones, que incluye:
 
 * **Documento PDF**: Explicación de estructuras de datos para almacenar información del archivo de entrada
-* **Aplicación GUI**: Prototipo básico en Python con interfaz gráfica usando Tkinter
+* **Aplicación GUI**: Prototipo básico en Python con interfaz gráfica usando la biblioteca Tkinter
 * **Menú funcional**: Pestañas para diferentes análisis de datos
-* **Visualización**: Gráficos de ejemplo para mostrar capacidades de Python
+* **Visualización**: Gráficos de ejemplo con la biblioteca Matplotlib
 
-== Estructura del Proyecto
+== Estructura del proyecto
 
 ```
 entregable1/
@@ -29,15 +29,14 @@ entregable1/
 │   ├── file_selector_window.py    # Ventana de selección de archivo
 │   └── app_tab.py                 # Clase base para pestañas
 ├── Makefile                       # Automatización de compilación/ejecución
-├── README.md                      # Este archivo
-└── bitacora_misiones_10000.txt    # Archivo de datos de entrada
+└── readme.adoc                    # Este archivo
 ```
 
-== Funcionalidades Implementadas
+== Funcionalidades implementadas
 
-=== Aplicación GUI (Arquitectura Modular)
+=== Aplicación GUI (Arquitectura modular)
 
-**Módulos Principales:**
+**Módulos principales:**
 
 * `main.py` - Punto de entrada único
 
@@ -45,7 +44,7 @@ entregable1/
 
 * `file_selector_window.py` - Ventana inicial para selección de archivo
 
-**Módulos de Pestañas:**
+**Módulos de pestañas:**
 
 1. `general_metrics_tab.py` - **General**: Dashboard con métricas principales
 
@@ -63,18 +62,20 @@ entregable1/
 
 8. `app_tab_handler.py` - Clase centralizada de las pestañas
 
-== Estructuras de Datos Propuestas
+== Estructuras de datos propuestas
 
 
-== Compilación y Ejecución
+== Compilación y ejecución
 
-=== Requisitos del Sistema
+=== Requisitos del sistema
 
 * **Python 3.7+** (incluye Tkinter por defecto)
+* **Matplotlib**: Puede instalarla mediante `pip3 install matplotlib` (o `pip install matplotlib` en sistemas con `pip` como alias)
 * **Make** (opcional, para automatización)
 * **Sistema Operativo**: Linux, macOS, Windows
+* **Opcional**: Instale la extensión AsciiDoc para ver este archivo correctamente
 
-=== Método 1: Usando Makefile (Recomendado)
+=== Método 1: Usando makefile (recomendado)
 
 ```bash
 # Ejecutar la aplicación
@@ -87,7 +88,7 @@ make clean
 make help
 ```
 
-=== Método 2: Ejecución Directa
+=== Método 2: Ejecución directa
 
 ```bash
 # Desde el directorio del proyecto
@@ -107,38 +108,19 @@ python src/main.py
 python3 /ruta/completa/al/proyecto/entregable1/src/main.py
 ```
 
-== Uso de la Aplicación
+== Uso de la aplicación
 
-1. **Iniciar aplicación**: Usar cualquiera de los métodos de ejecución
-2. **Seleccionar archivo**: La aplicación abre automáticamente una ventana para seleccionar el archivo de datos
-3. **Interfaz principal**: Tras seleccionar el archivo, se abre la aplicación principal con pestañas
-4. **Navegar pestañas**: Hacer clic en las diferentes pestañas para ver distintos análisis
-5. **Filtrar datos**: Usar los combobox y controles específicos de cada pestaña
+1. **Iniciar aplicación**: Usar cualquiera de los métodos de ejecución.
+2. **Seleccionar archivo**: La aplicación abre automáticamente una ventana para seleccionar el archivo de datos. Por el momento, no es necesario que seleccione uno. Puede presionar el botón "Continuar a la interfaz". Este botón será eliminado en la próxima entrega.
+3. **Interfaz principal**: Tras seleccionar el archivo o continuar, se abre la aplicación principal con pestañas.
+4. **Navegar pestañas**: Hacer clic en las diferentes pestañas para ver distintos análisis. Algunas de ellas aún están vacías. La pestaña c. contiene un gráfico de ejemplo.
 
-== Para el Siguiente Entregable
+== Créditos
 
-**Entregable 2: Analizador Léxico**
+Créditos a:
 
-1. **Implementar analizador léxico completo** que reconozca todos los tokens del archivo de entrada
-2. **Definir gramática de tokens** para el formato de bitácora de misiones
-3. **Crear autómatas finitos** para el reconocimiento de patrones específicos:
-   - Fechas y horas
-   - Identificadores de usuario
-   - Nombres de misiones
-   - Estados de misión
-   - Recursos utilizados
-4. **Manejo de errores léxicos** y reportes de tokens no reconocidos
-5. **Integrar analizador** con la interfaz gráfica existente
-6. **Validación de formato** del archivo de entrada antes del procesamiento
+- Josué Amador, B80435
+- Isaías Alfaro, C20261
+- Anthony Sánchez, C37331
 
-== Creditos
-
-Creditos a:
-
--
-
--
-
-- Anthony Sanchez C37331
-
-Por la realizacion de este proyecto.
+por la realización de este proyecto. Agradecimiento a la profesora Maureen Murillo por la orientación brindada.
