@@ -46,24 +46,21 @@ entregable1/
 
 **Módulos de pestañas:**
 
-1. `general_metrics_tab.py` - **General**: Dashboard con métricas principales
+1. `mission_list_tab.py` - **Fechas y horas**: Análisis temporal de misiones  
 
-2. `mission_list_tab.py` - **Fechas y horas**: Análisis temporal de misiones  
+2. `users_tab.py` - **Usuarios**: Análisis por usuario específico
 
-3. `users_tab.py` - **Usuarios**: Análisis por usuario específico
+3. `chart_tab.py` - **Gráficos**: Visualizaciones y gráficos
 
-4. `chart_tab.py` - **Gráficos**: Visualizaciones y gráficos
+4. `resources_tab.py` - **Recursos utilizados**: Análisis de recursos
 
-5. `resources_tab.py` - **Recursos utilizados**: Análisis de recursos
+5. `filter_tab.py` - **Filtros**: Filtros interdependientes
 
-6. `filter_tab.py` - **Filtros**: Filtros interdependientes
+6. `general_metrics_tab.py` - **General**: Dashboard con métricas principales
 
 7. `app_tab.py` - Clase base abstracta para todas las pestañas
 
 8. `app_tab_handler.py` - Clase centralizada de las pestañas
-
-== Estructuras de datos propuestas
-
 
 == Compilación y ejecución
 
