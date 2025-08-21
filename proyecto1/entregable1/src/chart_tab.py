@@ -1,7 +1,7 @@
 from app_tab import AppTab
 from matplotlib.figure import Figure
-from matplotlib.backends.backend_tkagg import (FigureCanvasTkAgg, 
-NavigationToolbar2Tk)
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+
 
 class ChartTab(AppTab):
     def __init__(self, parent):
@@ -13,7 +13,7 @@ class ChartTab(AppTab):
         # random data for the chart
         x = ["pending", "failed", "completed"]
         y = [10, 4, 12]
-        colors = ['skyblue', 'salmon', 'lightgreen']
+        colors = ["skyblue", "salmon", "lightgreen"]
 
         fig = Figure(figsize=(10, 8), dpi=100)
         plot1 = fig.add_subplot(111)
