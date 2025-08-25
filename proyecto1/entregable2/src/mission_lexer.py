@@ -13,7 +13,6 @@ tokens = (
     "RESULT_TAG",  # Resultado:
     "NOTES_TAG",  # Notas:
     "CODE_TAG",  # Código:
-    "TEXT",  # Texto libre (misiones, notas, etc.)
     "LIST_ITEM",  # - Diagnóstico general
     "RESULT",  # true, false, ok, fail, Pendiente, Fallido, Completado
     "HASHTAG",  # #urgente
@@ -21,25 +20,29 @@ tokens = (
     "URL",  # https://docs.orbitops.com/sat/modx23
     "COMMENT",  # /* comentario */
     "COORD",  # (X=102, Y=-45)
+    "TEXT",  # Algo de texto genérico
 )
 
 
 def t_DATE(t):
     r"\[\d{4}-\d{2}-\d{2}\]"
-    print("---")  # TODO: remove this debug line
-    # reads a date token as a date object
+    # TODO: remove this debug line that separates missions
+    print("---")
+    # read as a date object
     t.value = datetime.strptime(t.value[1:-1], "%Y-%m-%d").date()
     return t
 
 
 def t_TIME(t):
     r"@\d{2}:\d{2}"
-    # reads a time token as a time object
+    # read as a time object
     t.value = datetime.strptime(t.value[1:], "%H:%M").time()
     return t
 
 
-# === Etiquetas ===
+# === Tags ===
+
+
 def t_USER_TAG(t):
     r"Usuario:"
     return t
@@ -75,6 +78,9 @@ def t_CODE_TAG(t):
     return t
 
 
+# === Values ===
+
+
 def t_RESULT(t):
     r"(true|false|ok|fail|Pendiente|Fallido|Completado)"
     return t
@@ -82,7 +88,7 @@ def t_RESULT(t):
 
 def t_HASHTAG(t):
     r"\#[A-Za-z0-9_]+"
-    t.value = t.value[1:].strip()
+    t.value = t.value[1:].strip()  # remove leading #
     return t
 
 
@@ -109,13 +115,14 @@ def t_COORD(t):
 
 
 def t_LIST_ITEM(t):
+    # read any bullet point until the next url, hashtag, coordinate, comment, code tag, or newline
     r"-\s+.+?(?=(https?:\/\/|\#|\(|/\*|Código:|\n|$))"
-    t.value = t.value[2:].strip()  # quitar el "- "
+    t.value = t.value[2:].strip()  # remove bullet point
     return t
 
 
-# text de ultimo, ya que este es el mas general y tomara todo como texto
 def t_TEXT(t):
+    # read any text until the next url, hashtag, coordinate, comment, date, list item, tag, or newline
     r".+?(?=(https?:\/\/|\#|\(|/\*|\[|\]|\-|Usuario:|Misión:|Objetivos:|Recursos\s+usados:|Resultado:|Notas:|Código:|\n|$))"
     t.value = t.value.strip()
     return t
