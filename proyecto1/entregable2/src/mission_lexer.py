@@ -3,6 +3,7 @@
 import ply.lex as lex
 from datetime import datetime
 
+# "TOKEN_NAME", # example
 tokens = (
     "DATE",  # [2025-08-04]
     "TIME",  # @14:35
@@ -13,15 +14,20 @@ tokens = (
     "RESULT_TAG",  # Resultado:
     "NOTES_TAG",  # Notas:
     "CODE_TAG",  # Código:
-    "LIST_ITEM",  # - Diagnóstico general
+    "URL_TAG",  # Manual interno:
+    "COORD_TAG",  # Coordenadas:
+    "BULLET",  # -
     "RESULT",  # true, false, ok, fail, Pendiente, Fallido, Completado
     "HASHTAG",  # #urgente
     "CODE",  # ERR_402, CMD_RESTART
     "URL",  # https://docs.orbitops.com/sat/modx23
     "COMMENT",  # /* comentario */
     "COORD",  # (X=102, Y=-45)
+    "SENTENCE",  # Una oración termina con punto.
     "TEXT",  # Algo de texto genérico
 )
+
+# === Standalone values ===
 
 
 def t_DATE(t):
@@ -74,7 +80,22 @@ def t_CODE_TAG(t):
     return t
 
 
-# === Values ===
+def t_URL_TAG(t):
+    r"(Manual\s+interno:)|(Manual\s+técnico:)"
+    return t
+
+
+def t_COORD_TAG(t):
+    r"(Coordenadas:)|(Ubicación:)"
+    return t
+
+
+# === Tag values ===
+
+
+def t_BULLET(t):
+    r"-\s+"
+    return t
 
 
 def t_RESULT(t):
@@ -100,28 +121,24 @@ def t_URL(t):
 
 def t_COMMENT(t):
     r"/\*[^*]*\*+(?:[^/*][^*]*\*+)*/"
-    # TODO: extract comment text
     return t
 
 
 def t_COORD(t):
     r"\(X=-?\d+,\s*Y=-?\d+\)"
-    # TODO: convert to tuple
     return t
 
 
-def t_LIST_ITEM(t):
-    # read any bullet point until the next url, hashtag, coordinate, comment, code tag, or newline
-    r"-\s+.+?(?=(https?:\/\/|\#|\(|/\*|Código:|\n|$))"
-    t.value = t.value[2:].strip()  # remove bullet point
-    return t
-
-
-def t_TEXT(t):
-    # read any text until the next url, hashtag, coordinate, comment, date, list item, tag, or newline
-    r".+?(?=(https?:\/\/|\#|\(|/\*|\[|\]|\-|Usuario:|Misión:|Objetivos:|Recursos\s+usados:|Resultado:|Notas:|Código:|\n|$))"
+def t_SENTENCE(t):
+    r".+?\."
     t.value = t.value.strip()
     return t
+
+
+t_TEXT = r".+"
+
+
+# === Lexer defaults ===
 
 
 # a string containing ignored characters (spaces and tabs)
@@ -138,6 +155,9 @@ def t_newline(t):
 def t_error(t):
     print("Carácter no reconocido: '%s'" % t.value[0])
     t.lexer.skip(1)
+
+
+# === Lexer initialization ===
 
 
 lexer = lex.lex()
