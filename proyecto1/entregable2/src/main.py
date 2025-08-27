@@ -88,5 +88,5 @@ Notas: Revisar estado de batería en almacén. /* Mantener seguimiento semanal *
 """
 
 
-for token in tokenize(data):
+for token in tokenize():
     print(token)

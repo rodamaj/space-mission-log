@@ -146,8 +146,10 @@ def t_error(t):
 
 lexer = lex.lex()
 
+with open('bitacora_misiones_10000.txt', 'r') as data:
+    misiones = data.read()
 
-def tokenize(text):
-    lexer.input(text)
+def tokenize():
+    lexer.input(misiones)
     while tok := lexer.token():
         yield tok
