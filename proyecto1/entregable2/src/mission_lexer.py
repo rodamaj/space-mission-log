@@ -1,7 +1,6 @@
 # Inspired by calclex.py example
 
 import ply.lex as lex
-from datetime import datetime
 
 # "TOKEN_NAME", # example
 tokens = (
@@ -99,7 +98,7 @@ def t_BULLET(t):
 
 
 def t_RESULT(t):
-    r"(true|false|ok|fail|Pendiente|Fallido|Completado)"
+    r"(true)|(false)|(ok)|(fail)|(Pendiente)|(Fallido)|(Completado)"
     return t
 
 
@@ -110,7 +109,7 @@ def t_HASHTAG(t):
 
 
 def t_CODE(t):
-    r"(ERR|CMD|MOD|TEST)_[A-Z0-9]+"
+    r"((ERR)|(CMD)|(MOD)|(TEST))_[A-Z0-9]+"
     return t
 
 
