@@ -26,17 +26,13 @@ tokens = (
 
 def t_DATE(t):
     r"\[\d{4}-\d{2}-\d{2}\]"
-    # TODO: remove this debug line that separates missions
-    print("---")
-    # read as a date object
-    t.value = datetime.strptime(t.value[1:-1], "%Y-%m-%d").date()
+    t.value = t.value[1:-1]  # remove brackets
     return t
 
 
 def t_TIME(t):
     r"@\d{2}:\d{2}"
-    # read as a time object
-    t.value = datetime.strptime(t.value[1:], "%H:%M").time()
+    t.value = t.value[1:]  # remove leading @
     return t
 
 
@@ -146,10 +142,8 @@ def t_error(t):
 
 lexer = lex.lex()
 
-with open('bitacora_misiones_10000.txt', 'r') as data:
-    misiones = data.read()
 
-def tokenize():
-    lexer.input(misiones)
+def tokenize(missions):
+    lexer.input(missions)
     while tok := lexer.token():
         yield tok
