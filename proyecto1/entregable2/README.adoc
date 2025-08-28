@@ -17,6 +17,8 @@ entregable2/
 ├── src/
 │   ├── main.py                    # Punto de entrada de la aplicación
 │   └── mission_lexer.py           # Clase principal con las reglas del analizador léxico
+├── makefile                       # Archivo para automatización de tareas
+├── bitacora_misiones_10000.txt          # Archivo de texto con las misiones
 └── readme.adoc                    # Este archivo
 ```
 
@@ -55,7 +57,7 @@ make help
 
 ```bash
 # Desde el directorio del proyecto
-cd entregable1/
+cd entregable2/
 
 # Ejecutar con Python
 python3 src/main.py
@@ -68,7 +70,7 @@ python src/main.py
 
 ```bash
 # Ruta absoluta al archivo
-python3 /ruta/completa/al/proyecto/entregable1/src/main.py
+python3 /ruta/completa/al/proyecto/entregable2/src/main.py
 ```
 
 == Uso de la aplicación
