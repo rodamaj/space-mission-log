@@ -15,11 +15,11 @@ Este es el segundo entregable del proyecto el cual es el analizador léxico. Inc
 ```
 entregable2/
 ├── src/
-│   ├── main.py                    # Punto de entrada de la aplicación
-│   └── mission_lexer.py           # Clase principal con las reglas del analizador léxico
-├── makefile                       # Archivo para automatización de tareas
-├── bitacora_misiones_10000.txt          # Archivo de texto con las misiones
-└── readme.adoc                    # Este archivo
+│   ├── main.py                     # Punto de entrada de la aplicación
+│   ├── mission_lexer.py            # Clase principal con las reglas del analizador léxico
+│   ├── makefile                    # Archivo para automatización de tareas
+│   └── bitacora_misiones_10000.txt # Archivo de texto con las misiones
+└── readme.adoc                     # Este archivo README describe el entregable 2
 ```
 
 == Funcionalidades implementadas
@@ -56,21 +56,14 @@ make help
 === Método 2: Ejecución directa
 
 ```bash
-# Desde el directorio del proyecto
-cd entregable2/
+# Desde la carpeta src del proyecto
+cd entregable2/src
 
 # Ejecutar con Python
-python3 src/main.py
+python3 main.py
 
 # O en sistemas con python como alias
 python src/main.py
-```
-
-=== Método 3: Desde cualquier directorio
-
-```bash
-# Ruta absoluta al archivo
-python3 /ruta/completa/al/proyecto/entregable2/src/main.py
 ```
 
 == Uso de la aplicación

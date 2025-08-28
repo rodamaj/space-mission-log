@@ -2,8 +2,7 @@
 
 # Variables
 PYTHON = python3
-SRC_DIR = src
-MAIN_FILE = $(SRC_DIR)/main.py
+MAIN_FILE = main.py
 
 # Comandos principales
 .PHONY: run clean help
