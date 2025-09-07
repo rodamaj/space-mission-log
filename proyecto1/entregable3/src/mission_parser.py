@@ -4,6 +4,7 @@ from mission_lexer import tokens, lexer
 import ply.yacc as yacc
 
 
+# initial production
 def p_log_file(p):
     "log_file : mission_list"
     print("Log file parsed")
@@ -68,11 +69,13 @@ def p_goal(p):
 # TODO: add the rest of the grammar rules
 
 
+# empty production
 def p_empty(p):
     "empty :"
     pass
 
 
+# error production
 def p_error(p):
     if p:
         print(f"Syntax error at '{p.value}'")
