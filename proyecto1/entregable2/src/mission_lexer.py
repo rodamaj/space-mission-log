@@ -30,7 +30,7 @@ tokens = (
 
 
 def t_DATE(t):
-    r"\[\d{4}-\d{2}-\d{2}\]"
+    r"\[\d{4}-(0\d|1[0-2])-(0\d|[1-2]\d|3[0-1])\]"
     t.value = t.value[1:-1]  # remove brackets
     return t
 
@@ -109,12 +109,12 @@ def t_HASHTAG(t):
 
 
 def t_CODE(t):
-    r"((ERR)|(CMD)|(MOD)|(TEST))_[A-Z0-9]+"
+    r"((ERR)|(CMD)|(MOD)|(TEST))(_[A-Z0-9]+)+"
     return t
 
 
 def t_URL(t):
-    r"https?:\/\/[^\s]+"
+    r"https?:\/\/[^\s]+\.[^\s]+"
     return t
 
 
