@@ -85,7 +85,7 @@ def t_URL_TAG(t):
 
 
 def t_COORD_TAG(t):
-    r"(Coordenadas:)|(Ubicación:)"
+    r"(Coordenadas:)|(Ubicación:)|(Coordenadas: )"
     return t
 
 
@@ -114,7 +114,7 @@ def t_CODE(t):
 
 
 def t_URL(t):
-    r"https?:\/\/[^\s]+\.[^\s]+"
+    r"https?:\/\/[^\s]+\.[^\s]+ "
     return t
 
 
