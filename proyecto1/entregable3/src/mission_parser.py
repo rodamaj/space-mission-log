@@ -4,10 +4,15 @@ from mission_lexer import tokens, lexer
 import ply.yacc as yacc
 
 
-# initial production
+# === Initial production ===
+
+
 def p_log_file(p):
     "log_file : mission_list"
     print("Log file parsed")
+
+
+# === Mission productions ===
 
 
 def p_mission_list_empty(p):
@@ -26,6 +31,9 @@ def p_mission(p):
     print("Mission parsed")
 
 
+# === Datetime productions ===
+
+
 def p_datetime_line_no_time(p):
     "datetime_line : DATE"
     pass
@@ -36,14 +44,23 @@ def p_datetime_line_with_time(p):
     pass
 
 
+# === User productions ===
+
+
 def p_user_line(p):
     "user_line : USER_TAG TEXT"
     pass
 
 
+# === Mission name productions ===
+
+
 def p_mission_name_line(p):
     "mission_name_line : MISSION_NAME_TAG TEXT"
     pass
+
+
+# === Goal productions ===
 
 
 def p_goals_section(p):
@@ -64,6 +81,9 @@ def p_goal_list_populated(p):
 def p_goal(p):
     "goal : BULLET TEXT"
     pass
+
+
+# === Resource productions ===
 
 
 def p_resources_section(p):
@@ -103,11 +123,17 @@ def p_resource_content_coord(p):
     pass
 
 
+# === Result productions ===
+
+
 def p_result_line(p):
     """result_line : RESULT_TAG RESULT
     | empty
     """
     pass
+
+
+# === Notes productions ===
 
 
 def p_notes_line(p):
@@ -147,23 +173,30 @@ def p_notes_item_code_phrase(p):
     pass
 
 
+# === Code productions ===
+
+
 def p_code_phrase(p):
     "code_phrase : CODE_TAG CODE"
     pass
 
 
-# empty production
+# === Parser productions ===
+
+
 def p_empty(p):
     "empty :"
     pass
 
 
-# error production
 def p_error(p):
     if p:
         print(f"Syntax error at '{p.value}'")
     else:
         print("Syntax error at EOF")
+
+
+# === Parser initialization ===
 
 
 parser = yacc.yacc(debug=True)
