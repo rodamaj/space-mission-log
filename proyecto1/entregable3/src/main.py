@@ -11,6 +11,11 @@ Objetivos:
   - SensorPack [CO2, temperatura, humedad]
   - Filtro de partículas
   - Batería secundaria
+Recursos usados:
+  - Medidor TX-55
+  - Terminal portátil
+Resultado: false
+Notas: La misión se completó sin incidentes. #biohazard
 
 [2025-07-07]
 Usuario: NovaStar
@@ -19,6 +24,12 @@ Objetivos:
   - Medición de consumo
   - Registro diario
   - Envío de datos a servidor
+Recursos usados:
+  - Kit de herramientas atmosféricas
+  - Manual interno: https://equipolog.dev/misiones/X25
+  - URL
+Resultado: Pendiente
+Notas: Ruido bajo. Registro exitoso.
 
 [2025-06-12] @14:51
 Usuario: RayX
@@ -27,6 +38,12 @@ Objetivos:
   - Medición de consumo
   - Registro diario
   - Envío de datos a servidor
+Recursos usados:
+  - Kit de herramientas atmosféricas
+  - Manual interno: https://data.obs.org/em300
+  - URL
+Resultado: true
+Notas: Se detectó gas incoloro. Requiere análisis posterior. #configOK
 
 [2025-07-14] @14:49
 Usuario: Cypher
@@ -35,6 +52,12 @@ Objetivos:
   - Activar receptor
   - Registrar espectro EM
   - Filtrar ruido
+Recursos usados:
+  - Herramientas básicas
+  - Manual técnico: https://docs.orbitops.com/sat/modx23
+  - Ubicación: (X=-45, Y=12)
+Resultado: false
+Notas: Todos los pasos completados. Señal estable. #prioridadMedia
 
 [2025-06-15] @16:35
 Usuario: Phoenix
@@ -43,6 +66,12 @@ Objetivos:
   - Medición de consumo
   - Registro diario
   - Envío de datos a servidor
+Recursos usados:
+  - NodoX200
+  - Cables, conectores
+  - Protocolo: ERR_502
+Resultado: fail
+Notas: Problemas con el módulo ERR_502 durante la operación. Código: ERR_401
 """
 
 # TODO: import actual log file

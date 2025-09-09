@@ -66,79 +66,86 @@ def p_goal(p):
     pass
 
 
-# TODO: add the rest of the grammar rules
-
-# Sección de recursos
 def p_resources_section(p):
-    '''resources_section : RESOURCES_TAG resource_list
-                         | empty
-    '''
+    """resources_section : RESOURCES_TAG resource_list
+    | empty
+    """
     pass
 
-# Lista de recursos vacía
+
 def p_resource_list_empty(p):
     "resource_list : empty"
     pass
 
-# Lista de recursos
+
 def p_resource_list_populated(p):
     "resource_list : resource resource_list"
     pass
 
-# Elemento de recurso
+
 def p_resource(p):
     "resource : BULLET resource_content"
     pass
+
 
 def p_resource_content_text(p):
     "resource_content : TEXT"
     pass
 
+
 def p_resource_content_url(p):
     "resource_content : URL_TAG URL"
     pass
+
 
 def p_resource_content_coord(p):
     "resource_content : COORD_TAG COORD"
     pass
 
-# Sección de resultado
+
 def p_result_line(p):
-    '''result_line : RESULT_TAG RESULT
-                   | empty
-    '''
+    """result_line : RESULT_TAG RESULT
+    | empty
+    """
     pass
 
-# Sección de notas
+
 def p_notes_line(p):
-    '''notes_line : NOTES_TAG notes
-                  | empty
-    '''
+    """notes_line : NOTES_TAG notes
+    | empty
+    """
     pass
+
 
 def p_notes_populated(p):
     "notes : notes_item notes"
     pass
 
+
 def p_notes_empty(p):
     "notes : empty"
     pass
+
 
 def p_notes_item_sentence(p):
     "notes_item : SENTENCE"
     pass
 
+
 def p_notes_item_comment(p):
     "notes_item : COMMENT"
     pass
+
 
 def p_notes_item_hashtag(p):
     "notes_item : HASHTAG"
     pass
 
+
 def p_notes_item_code_phrase(p):
     "notes_item : code_phrase"
     pass
+
 
 def p_code_phrase(p):
     "code_phrase : CODE_TAG CODE"
@@ -157,6 +164,7 @@ def p_error(p):
         print(f"Syntax error at '{p.value}'")
     else:
         print("Syntax error at EOF")
+
 
 parser = yacc.yacc(debug=True)
 
