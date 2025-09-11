@@ -1,6 +1,7 @@
 # Inspired by calclex.py example
 
 import ply.lex as lex
+from datetime import datetime
 
 # "TOKEN_NAME", # example
 tokens = (
@@ -31,13 +32,15 @@ tokens = (
 
 def t_DATE(t):
     r"\[\d{4}-(0\d|1[0-2])-(0\d|[1-2]\d|3[0-1])\]"
-    t.value = t.value[1:-1]  # remove brackets
+    date_str = t.value[1:-1]  # remove brackets
+    t.value = datetime.strptime(date_str, "%Y-%m-%d").date()  # convert to date object
     return t
 
 
 def t_TIME(t):
     r"@\d{2}:\d{2}"
-    t.value = t.value[1:]  # remove leading @
+    time_str = t.value[1:]  # remove leading @
+    t.value = datetime.strptime(time_str, "%H:%M").time()  # convert to time object
     return t
 
 
@@ -120,17 +123,23 @@ def t_URL(t):
 
 def t_COMMENT(t):
     r"/\*.*\*/"
+    t.value = t.value[2:-2].strip()  # remove leading /* and trailing */
     return t
 
 
 def t_COORD(t):
     r"\(X=-?\d+,\s*Y=-?\d+\)"
+    coord_str = (
+        t.value.strip("() ").replace("X=", "").replace("Y=", "")
+    )  # remove ( ) and labels
+    x, y = coord_str.split(",")
+    t.value = (float(x), float(y))
     return t
 
 
 def t_SENTENCE(t):
     r".+?\."
-    t.value = t.value.strip()
+    t.value = t.value[:-1].strip()  # remove trailing .
     return t
 
 
@@ -152,7 +161,7 @@ def t_newline(t):
 
 # error handling rule
 def t_error(t):
-    print("Carácter no reconocido: '%s'" % t.value[0])
+    print("Unknown character: '%s'" % t.value[0])
     t.lexer.skip(1)
 
 
