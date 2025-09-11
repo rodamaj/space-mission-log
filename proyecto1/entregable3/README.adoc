@@ -19,6 +19,7 @@ entregable3/
 │   ├── mission_lexer.py            # Analizador léxico con las reglas de tokens
 │   ├── mission_parser.py           # Analizador sintáctico con las reglas de gramática
 │   ├── makefile                    # Archivo para automatización de tareas
+│   ├── bitacora_misiones_5_error.txt # Archivo de texto con 5 errores en las misiones
 │   └── bitacora_misiones_10000.txt # Archivo de texto con las misiones
 └── readme.adoc                     # Este archivo README describe el entregable 3
 ```
@@ -97,6 +98,7 @@ python main.py
    - Mensajes de confirmación cuando se parsean misiones correctamente
    - Errores de sintaxis con número de línea y contenido
    - Total de errores de sintaxis al final
+4. **Modificar archivo**: Puede editar `bitacora_misiones_10000.txt` para probar un archivo con diferentes misiones y errores, el archivo es `bitacora_misiones_5_error.txt` el cual contiene 5 errores intencionales para probar el analizador.
 
 == Créditos
 

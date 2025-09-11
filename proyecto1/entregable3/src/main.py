@@ -66,14 +66,19 @@ Objetivos:
   - Medición de consumo
   - Registro diario
   - Envío de datos a servidor
+  - MOD_X23
 Recursos usados:
   - NodoX200
   - Cables, conectores
   - Protocolo: ERR_502
+  - Protocolo: MOD_X23
 Resultado: fail
-Notas: Problemas con el módulo ERR_502 durante la operación. Código: ERR_401
+Notas: Todos evacuaron en menos de 3 minutos. Código: MOD_X23
 """
 
 # TODO: import actual log file
 
-parse(log_file)
+with open("bitacora_misiones_10000.txt", "r") as data:
+    misiones = data.read()
+
+parse(misiones)
