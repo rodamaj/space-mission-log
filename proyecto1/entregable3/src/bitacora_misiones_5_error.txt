@@ -2,11 +2,11 @@
 Usuario: Orion
 Objetivos:
   - Diagnóstico general
-Misión: Prueba de orden incorrecto
+Misión: Destruccion de modulos
 Recursos usados:
   - Kit básico
 Resultado: true
-Notas: Todo bien.
+Notas: Prueba de orden incorrecto.
 
 [2025-08-02]
 Usuario: Lyra

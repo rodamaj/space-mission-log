@@ -88,9 +88,7 @@ def p_goal_code(p):
 
 
 def p_resources_section(p):
-    """resources_section : RESOURCES_TAG resource_list
-    | empty
-    """
+    """resources_section : RESOURCES_TAG resource_list """
     pass
 
 
@@ -128,9 +126,7 @@ def p_resource_content_coord(p):
 
 
 def p_result_line(p):
-    """result_line : RESULT_TAG RESULT
-    | empty
-    """
+    """result_line : RESULT_TAG RESULT"""
     pass
 
 
@@ -138,9 +134,7 @@ def p_result_line(p):
 
 
 def p_notes_line(p):
-    """notes_line : NOTES_TAG notes
-    | empty
-    """
+    """notes_line : NOTES_TAG notes"""
     pass
 
 
