@@ -98,7 +98,7 @@ python main.py
    - Mensajes de confirmación cuando se parsean misiones correctamente
    - Errores de sintaxis con número de línea y contenido
    - Total de errores de sintaxis al final
-4. **Modificar archivo**: Puede editar `bitacora_misiones_10000.txt` para probar un archivo con diferentes misiones y errores, el archivo es `bitacora_misiones_5_error.txt` el cual contiene 5 errores intencionales para probar el analizador.
+4. **Modificar archivo**: Puede editar `bitacora` para probar un archivo con diferentes misiones y errores, el archivo es `error` el cual contiene 5 errores intencionales para probar el analizador.
 
 == Créditos
 
