@@ -77,18 +77,20 @@ def p_goal_list_populated(p):
 
 
 def p_goal_text(p):
-    "goal : BULLET TEXT "
+    "goal : BULLET TEXT"
     pass
+
 
 def p_goal_code(p):
     "goal : BULLET CODE"
     pass
 
+
 # === Resource productions ===
 
 
 def p_resources_section(p):
-    """resources_section : RESOURCES_TAG resource_list """
+    """resources_section : RESOURCES_TAG resource_list"""
     pass
 
 
