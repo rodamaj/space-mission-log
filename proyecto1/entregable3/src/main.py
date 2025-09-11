@@ -66,7 +66,7 @@ Objetivos:
   - Medición de consumo
   - Registro diario
   - Envío de datos a servidor
-  - MOD_X23
+  - MOD_T24
 Recursos usados:
   - NodoX200
   - Cables, conectores

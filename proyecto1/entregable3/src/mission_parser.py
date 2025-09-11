@@ -27,8 +27,6 @@ def p_mission_list_populated(p):
 
 def p_mission(p):
     "mission : datetime_line user_line mission_name_line goals_section resources_section result_line notes_line"
-    # TODO: remove this print statement once the actual file is read
-    print("Mission parsed")
 
 
 # === Datetime productions ===
@@ -78,10 +76,13 @@ def p_goal_list_populated(p):
     pass
 
 
-def p_goal(p):
-    "goal : BULLET TEXT"
+def p_goal_text(p):
+    "goal : BULLET TEXT "
     pass
 
+def p_goal_code(p):
+    "goal : BULLET CODE"
+    pass
 
 # === Resource productions ===
 
@@ -191,7 +192,7 @@ def p_empty(p):
 
 def p_error(p):
     if p:
-        print(f"Syntax error at '{p.value}'")
+        print(f"Syntax error at '{p.value}', pos '{p.lineno}', type '{p.type}'")
     else:
         print("Syntax error at EOF")
 
