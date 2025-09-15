@@ -2,14 +2,17 @@
 
 from mission_lexer import tokens, lexer
 import ply.yacc as yacc
-
+from mission import Mission
+import pprint
 
 # === Initial production ===
 
 
 def p_log_file(p):
     "log_file : mission_list"
-    print("Log file parsed")
+    p[0] = p[1]  # make the list the initial production value
+    print("Log file parsed:")
+    pprint.pprint(p[0])  # print missions nicely
 
 
 # === Mission productions ===
@@ -17,16 +20,33 @@ def p_log_file(p):
 
 def p_mission_list_empty(p):
     "mission_list : empty"
-    pass
+    p[0] = []  # pass an empty list up
 
 
 def p_mission_list_populated(p):
     "mission_list : mission mission_list"
-    pass
+    p[0] = [p[1]] + p[2]  # build the list of missions
 
 
 def p_mission(p):
     "mission : datetime_line user_line mission_name_line goals_section resources_section result_line notes_line"
+
+    # TODO: fill the rest of the fields
+    p[0] = Mission(
+        date=p[1][0],  # extract date from tuple (date, time)
+        time=p[1][1],  # extract time from tuple (date, time)
+        username=p[2],  # extract username
+        mission_name=p[3],  # extract mission name
+        objectives=[],
+        resources=[str(r[0]) for r in p[5][0]],  # extract resources as strings
+        status="",
+        notes="",
+        tags=[],
+        codes=[],
+        urls=p[5][1],  # extract URL list
+        comments=[],
+        coordinates=p[5][2],  # extract coordinate list
+    )
 
 
 # === Datetime productions ===
@@ -34,12 +54,12 @@ def p_mission(p):
 
 def p_datetime_line_no_time(p):
     "datetime_line : DATE"
-    pass
+    p[0] = (p[1], None)  # pass a tuple (date, None) up when no time is provided
 
 
 def p_datetime_line_with_time(p):
     "datetime_line : DATE TIME"
-    pass
+    p[0] = (p[1], p[2])  # pass a tuple (date, time) up
 
 
 # === User productions ===
@@ -47,7 +67,7 @@ def p_datetime_line_with_time(p):
 
 def p_user_line(p):
     "user_line : USER_TAG TEXT"
-    pass
+    p[0] = p[2]  # pass the username up only
 
 
 # === Mission name productions ===
@@ -55,7 +75,7 @@ def p_user_line(p):
 
 def p_mission_name_line(p):
     "mission_name_line : MISSION_NAME_TAG TEXT"
-    pass
+    p[0] = p[2]  # pass the mission name up only
 
 
 # === Goal productions ===
@@ -90,38 +110,57 @@ def p_goal_code(p):
 
 
 def p_resources_section(p):
-    """resources_section : RESOURCES_TAG resource_list"""
-    pass
+    "resources_section : RESOURCES_TAG resource_list"
+    p[0] = p[2]  # pass the list of resources up
 
 
 def p_resource_list_empty(p):
     "resource_list : empty"
-    pass
+    p[0] = ([], [], [])  # pass tuple of empty lists up
 
 
 def p_resource_list_populated(p):
     "resource_list : resource resource_list"
-    pass
+    print(p[2])
+    resource_list = [p[1]] + p[2][0]  # build the list of resources
+
+    url_list = [r[0] for r in resource_list if r[1] == "url"]  # URLs only
+    coord_list = [r[0] for r in resource_list if r[1] == "coord"]  # coordinates only
+
+    p[0] = (
+        resource_list,
+        url_list,
+        coord_list,
+    )  # pass tuple of categorized lists up
 
 
 def p_resource(p):
     "resource : BULLET resource_content"
-    pass
+    p[0] = p[2]  # pass the content of the resource up
 
 
 def p_resource_content_text(p):
     "resource_content : TEXT"
-    pass
+    p[0] = (
+        p[1],
+        "text",
+    )  # pass a tuple (text, "text") up, since we need to identify the resource type later
 
 
 def p_resource_content_url(p):
     "resource_content : URL_TAG URL"
-    pass
+    p[0] = (
+        p[2],
+        "url",
+    )  # pass a tuple (url, "url") up, since we need to identify the resource type later
 
 
 def p_resource_content_coord(p):
     "resource_content : COORD_TAG COORD"
-    pass
+    p[0] = (
+        p[2],
+        "coord",
+    )  # pass a tuple (coord, "coord") up, since we need to identify the resource type later
 
 
 # === Result productions ===
@@ -136,7 +175,7 @@ def p_result_line(p):
 
 
 def p_notes_line(p):
-    """notes_line : NOTES_TAG notes"""
+    "notes_line : NOTES_TAG notes"
     pass
 
 
