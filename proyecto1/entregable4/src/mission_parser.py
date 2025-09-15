@@ -121,7 +121,6 @@ def p_resource_list_empty(p):
 
 def p_resource_list_populated(p):
     "resource_list : resource resource_list"
-    print(p[2])
     resource_list = [p[1]] + p[2][0]  # build the list of resources
 
     url_list = [r[0] for r in resource_list if r[1] == "url"]  # URLs only
