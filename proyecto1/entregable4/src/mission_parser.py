@@ -37,10 +37,10 @@ def p_mission(p):
         time=p[1][1],  # extract time from tuple (date, time)
         username=p[2],  # extract username
         mission_name=p[3],  # extract mission name
-        objectives=[],
+        objectives=p[4],  # extract objectives list from goals_section
         resources=[str(r[0]) for r in p[5][0]],  # extract resources as strings
-        status="",
-        notes="",
+        status=p[6],  # extract status from result_line
+        notes=p[7],  # extract notes list from notes_line
         tags=[],
         codes=[],
         urls=p[5][1],  # extract URL list
@@ -83,27 +83,27 @@ def p_mission_name_line(p):
 
 def p_goals_section(p):
     "goals_section : GOALS_TAG goal_list"
-    pass
+    p[0] = p[2]  # pass the goal list up
 
 
 def p_goal_list_empty(p):
     "goal_list : empty"
-    pass
+    p[0] = []  # pass empty list up
 
 
 def p_goal_list_populated(p):
     "goal_list : goal goal_list"
-    pass
+    p[0] = [p[1]] + p[2]  # build the list of goals
 
 
 def p_goal_text(p):
     "goal : BULLET TEXT"
-    pass
+    p[0] = p[2]  # pass the goal text up
 
 
 def p_goal_code(p):
     "goal : BULLET CODE"
-    pass
+    p[0] = p[2]  # pass the goal code up
 
 
 # === Resource productions ===
@@ -167,7 +167,7 @@ def p_resource_content_coord(p):
 
 def p_result_line(p):
     """result_line : RESULT_TAG RESULT"""
-    pass
+    p[0] = p[2]  # pass the result status up
 
 
 # === Notes productions ===
@@ -175,27 +175,27 @@ def p_result_line(p):
 
 def p_notes_line(p):
     "notes_line : NOTES_TAG notes"
-    pass
+    p[0] = p[2]  # pass the notes list up
 
 
 def p_notes_populated(p):
     "notes : notes_item notes"
-    pass
+    p[0] = [p[1]] + p[2]  # build the list of notes
 
 
 def p_notes_empty(p):
     "notes : empty"
-    pass
+    p[0] = []  # pass empty list up
 
 
 def p_notes_item_sentence(p):
     "notes_item : SENTENCE"
-    pass
+    p[0] = p[1]  # pass the sentence up
 
 
 def p_notes_item_comment(p):
     "notes_item : COMMENT"
-    pass
+    p[0] = p[1]  # pass the comment up
 
 
 def p_notes_item_hashtag(p):
