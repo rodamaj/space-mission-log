@@ -30,6 +30,7 @@ def p_mission_list_populated(p):
 
 def p_mission(p):
     "mission : datetime_line user_line mission_name_line goals_section resources_section result_line notes_line"
+
     p[0] = Mission(
         date=p[1][0],  # extract date from tuple (date, time)
         time=p[1][1],  # extract time from tuple (date, time)
@@ -39,14 +40,14 @@ def p_mission(p):
         resources=[
             str(resource[0]) for resource in p[5][0]
         ],  # extract resources as strings
+        urls=p[5][1],  # extract URL list
+        coordinates=p[5][2],  # extract coordinate list
         status=p[6],  # extract status from result_line
         notes=". ".join([str(notes[0]) for notes in p[7][0]])
         + ".",  # extract note string from notes_line
+        comments=p[7][1],  # extract comments from notes
         tags=p[7][2],  # extract hashtags from notes
         codes=p[7][3],  # extract codes from notes
-        urls=p[5][1],  # extract URL list
-        comments=p[7][1],  # extract comments from notes
-        coordinates=p[5][2],  # extract coordinate list
     )
 
 
@@ -87,12 +88,12 @@ def p_goals_section(p):
     p[0] = p[2]  # pass the goal list up
 
 
-def p_goal_list_empty(p):
-    "goal_list : empty"
-    p[0] = []  # pass empty list up
+def p_goal_list_single(p):
+    "goal_list : goal"
+    p[0] = [p[1]]  # pass single goal in a list up
 
 
-def p_goal_list_populated(p):
+def p_goal_list_multiple(p):
     "goal_list : goal goal_list"
     p[0] = [p[1]] + p[2]  # build the list of goals
 
@@ -183,6 +184,11 @@ def p_notes_line(p):
     p[0] = p[2]  # pass the notes list up
 
 
+def p_notes_empty(p):
+    "notes : empty"
+    p[0] = ([], [], [], [])  # pass empty list up
+
+
 def p_notes_populated(p):
     "notes : notes_item notes"
     note_list = [p[1]] + p[2][0]  # build the list of notes
@@ -203,11 +209,6 @@ def p_notes_populated(p):
         tag_list,
         code_list,
     )  # pass tuple of categorized notes up
-
-
-def p_notes_empty(p):
-    "notes : empty"
-    p[0] = ([], [], [], [])  # pass empty list up
 
 
 def p_notes_item_sentence(p):
