@@ -30,21 +30,19 @@ def p_mission_list_populated(p):
 
 def p_mission(p):
     "mission : datetime_line user_line mission_name_line goals_section resources_section result_line notes_line"
-
-    # TODO: fill the rest of the fields
     p[0] = Mission(
         date=p[1][0],  # extract date from tuple (date, time)
         time=p[1][1],  # extract time from tuple (date, time)
         username=p[2],  # extract username
         mission_name=p[3],  # extract mission name
         objectives=p[4],  # extract objectives list from goals_section
-        resources=[str(r[0]) for r in p[5][0]],  # extract resources as strings
+        resources=[str(resource[0]) for resource in p[5][0]],  # extract resources as strings
         status=p[6],  # extract status from result_line
-        notes=p[7],  # extract notes list from notes_line
-        tags=[],
-        codes=[],
+        notes=". ".join([str(notes[0]) for notes in p[7][0]]) + ".",  # extract notes list from notes_line
+        tags=p[7][2], # extract hashtags from notes
+        codes=p[7][3], # extract codes from notes
         urls=p[5][1],  # extract URL list
-        comments=[],
+        comments=p[7][1], # extract comments from notes
         coordinates=p[5][2],  # extract coordinate list
     )
 
@@ -123,8 +121,8 @@ def p_resource_list_populated(p):
     "resource_list : resource resource_list"
     resource_list = [p[1]] + p[2][0]  # build the list of resources
 
-    url_list = [r[0] for r in resource_list if r[1] == "url"]  # URLs only
-    coord_list = [r[0] for r in resource_list if r[1] == "coord"]  # coordinates only
+    url_list = [resource[0] for resource in resource_list if resource[1] == "url"]  # URLs only
+    coord_list = [resource[0] for resource in resource_list if resource[1] == "coord"]  # coordinates only
 
     p[0] = (
         resource_list,
@@ -180,32 +178,47 @@ def p_notes_line(p):
 
 def p_notes_populated(p):
     "notes : notes_item notes"
-    p[0] = [p[1]] + p[2]  # build the list of notes
+
+    notes_list = [p[1]] + p[2][0]  # build the list of resources
+
+    comment_list = [notes[0] for notes in notes_list if notes[1] == "comment"]  # URLs only
+    tags_list = [notes[0] for notes in notes_list if notes[1] == "hashtag"]  # coordinates only
+    codes_list = [notes[0] for notes in notes_list if notes[1] == "code"]  # coordinates only
+
+
+    p[0] = (
+        notes_list,
+        comment_list,
+        tags_list,
+        codes_list,
+    )  # pass tuple of categorized lists up
+
 
 
 def p_notes_empty(p):
     "notes : empty"
-    p[0] = []  # pass empty list up
+    p[0] = ([],[],[],[])  # pass empty list up
 
 
 def p_notes_item_sentence(p):
     "notes_item : SENTENCE"
-    p[0] = p[1]  # pass the sentence up
+    p[0] = (p[1], "sentence") # pass a tuple (sentence, "sentence") up
 
 
 def p_notes_item_comment(p):
     "notes_item : COMMENT"
-    p[0] = p[1]  # pass the comment up
+    p[0] = (p[1], "comment") # pass a tuple (comment, "comment") up
+
 
 
 def p_notes_item_hashtag(p):
     "notes_item : HASHTAG"
-    pass
+    p[0] = (p[1], "hashtag") # pass a tuple (hashtag, "hashtag") up
 
 
 def p_notes_item_code_phrase(p):
     "notes_item : code_phrase"
-    pass
+    p[0] = (p[1], "code") # pass a tuple (code, "code") up
 
 
 # === Code productions ===
@@ -213,7 +226,7 @@ def p_notes_item_code_phrase(p):
 
 def p_code_phrase(p):
     "code_phrase : CODE_TAG CODE"
-    pass
+    p[0] = p[2] # pass the full code phrase
 
 
 # === Parser productions ===
