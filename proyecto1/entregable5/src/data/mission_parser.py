@@ -2,8 +2,7 @@
 
 from mission_lexer import tokens, lexer
 import ply.yacc as yacc
-from mission import Mission
-import pprint
+from domain.mission import Mission
 
 # === Initial production ===
 
@@ -11,8 +10,7 @@ import pprint
 def p_log_file(p):
     "log_file : mission_list"
     p[0] = p[1]  # make the list the initial production value
-    print("Log file parsed:")
-    pprint.pprint(p[0])  # print missions nicely
+    print("Log input parsed successfully")
 
 
 # === Mission productions ===
@@ -249,9 +247,11 @@ def p_empty(p):
 
 def p_error(p):
     if p:
-        print(f"Syntax error at '{p.value}', pos '{p.lineno}', type '{p.type}'")
+        raise SyntaxError(
+            f"Syntax error at '{p.value}', pos '{p.lineno}', type '{p.type}'"
+        )
     else:
-        print("Syntax error at EOF")
+        raise SyntaxError("Syntax error at EOF")
 
 
 # === Parser initialization ===
@@ -260,5 +260,5 @@ def p_error(p):
 parser = yacc.yacc(debug=True)
 
 
-def parse(log_file):
-    parser.parse(log_file, lexer=lexer)
+def parse(log_input):
+    return parser.parse(log_input, lexer=lexer)
