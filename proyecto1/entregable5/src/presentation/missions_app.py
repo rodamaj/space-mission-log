@@ -19,15 +19,15 @@ class MissionsApp:
         # launch picker
         FileSelectorWindow(self.root, self.__continue_to_gui)
 
-    def __continue_to_gui(self, file=None):
-        if not file:
+    def __continue_to_gui(self, filename=None):
+        if not filename:
             print("No file selected")
             # TODO: display GUI error
             return
 
         try:
-            with open(file, "r", encoding="utf-8") as f:
-                missions = get_missions(f.read())
+            with open(filename, "r", encoding="utf-8") as file:
+                missions = get_missions(file.read())
                 # TODO: pass missions to tabs
         except Exception as e:
             print(f"Error: {e}")
@@ -35,15 +35,15 @@ class MissionsApp:
             return
 
         self.root.withdraw()
-        self.__set_main_window()
+        self.__set_main_window(missions)
 
-    def __set_main_window(self):
+    def __set_main_window(self, missions):
         main_window = tk.Toplevel(self.root)
         main_window.title("Análisis de Misiones")
         # main window initial size
         main_window.geometry("1000x600")
 
-        self.tab_handler = AppTabHandler(main_window)
+        self.tab_handler = AppTabHandler(main_window, missions)
         self.tab_handler.set_tabs(
             [
                 MissionListTab,
