@@ -7,6 +7,7 @@ from .users_tab import UsersTab
 from .chart_tab import ChartTab
 from .resources_tab import ResourcesTab
 from .filter_tab import FilterTab
+from domain.get_missions import get_missions
 
 
 class MissionsApp:
@@ -19,7 +20,20 @@ class MissionsApp:
         FileSelectorWindow(self.root, self.__continue_to_gui)
 
     def __continue_to_gui(self, file=None):
-        print(f"Archivo seleccionado: {file}")
+        if not file:
+            print("No file selected")
+            # TODO: display GUI error
+            return
+
+        try:
+            with open(file, "r", encoding="utf-8") as f:
+                missions = get_missions(f.read())
+                # TODO: pass missions to tabs
+        except Exception as e:
+            print(f"Error: {e}")
+            # TODO: display GUI error
+            return
+
         self.root.withdraw()
         self.__set_main_window()
 

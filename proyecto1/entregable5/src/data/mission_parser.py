@@ -1,6 +1,6 @@
 # Inspired by calculadora.py example
 
-from mission_lexer import tokens, lexer
+from .mission_lexer import tokens, lexer
 import ply.yacc as yacc
 from domain.mission import Mission
 

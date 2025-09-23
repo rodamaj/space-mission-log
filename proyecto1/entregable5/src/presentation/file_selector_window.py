@@ -24,19 +24,6 @@ class FileSelectorWindow:
             file_frame, text="Examinar...", command=self.__select_input_file
         ).pack(side="right")
 
-        # TODO: remove continue feature in next deliverable
-        continue_frame = ttk.Frame(window)
-        continue_frame.pack(fill="x", padx=30, pady=(5, 10))
-
-        ttk.Label(continue_frame, text="o bien, por ahora (entregable 1):").pack(
-            side="top"
-        )
-        ttk.Button(
-            continue_frame,
-            text="Continuar a la interfaz",
-            command=self.on_close,
-        ).pack(side="bottom")
-
     def __select_input_file(self):
         """Open dialog to select an input file"""
 
