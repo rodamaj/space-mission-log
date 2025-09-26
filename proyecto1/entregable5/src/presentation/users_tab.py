@@ -3,29 +3,58 @@ from tkinter import ttk
 
 
 class UsersTab(AppTab):
-    def __init__(self, parent):
-        super().__init__(parent, "Usuarios")
+    def __init__(self, parent, missions):
+        super().__init__(parent, "Usuarios", missions)
         self.__set_content()
 
     def __set_content(self):
-        # top frame for the combobox
-        top_frame = ttk.Frame(self.frame)
-        top_frame.pack(fill="x", padx=10, pady=(10, 5))
+        # Add title section
+        title_frame = ttk.Frame(self.frame)
+        title_frame.pack(fill="x", padx=30, pady=(30, 0))
+        
+        title_label = ttk.Label(title_frame, 
+                               text="Análisis por Usuario", 
+                               style='Title.TLabel')
+        title_label.pack(anchor='w')
+        
+        subtitle_label = ttk.Label(title_frame, 
+                                  text="Estadísticas detalladas y rendimiento individual",
+                                  style='TLabel')
+        subtitle_label.pack(anchor='w', pady=(5, 0))
+        
+        # Controls section
+        controls_frame = ttk.Frame(self.frame, style='Card.TFrame')
+        controls_frame.pack(fill="x", padx=30, pady=(20, 10))
+
+        # Inner control frame
+        control_inner = ttk.Frame(controls_frame)
+        control_inner.pack(fill='x', padx=20, pady=15)
 
         # set label
-        ttk.Label(top_frame, text="Seleccionar Usuario:").pack(
-            side="left", padx=(0, 10)
+        ttk.Label(control_inner, text="Seleccionar Usuario:", style='Subtitle.TLabel').pack(
+            side="left", padx=(0, 15)
         )
 
+        # Get real user names from missions
+        unique_users = sorted(set(mission.username for mission in self.missions))
+        
         # set combobox
         self.user_combobox = ttk.Combobox(
-            top_frame,
-            values=["Usuario 1", "Usuario 2", "Usuario 3"],
+            control_inner,
+            values=unique_users,
             state="readonly",
-            width=20,
+            width=25
         )
-        self.user_combobox.pack(side="left")
-        self.user_combobox.set("Usuario 1")  # default value
+        self.user_combobox.pack(side="left", padx=(0, 15))
+        if unique_users:
+            self.user_combobox.set(unique_users[0])  # default to first user
+        
+        # Add user count info
+        info_label = ttk.Label(control_inner, 
+                              text=f"({len(unique_users)} usuarios registrados)",
+                              foreground=self.COLOR_PRIMARY_DARK,
+                              font=('Segoe UI', 9, 'bold'))
+        info_label.pack(side="left")
 
         # set treeview frame
         tree_frame = ttk.Frame(self.frame)

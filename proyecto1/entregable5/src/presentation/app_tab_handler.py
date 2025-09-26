@@ -6,7 +6,7 @@ from string import ascii_lowercase
 class AppTabHandler:
     def __init__(self, root, missions):
         self.notebook = ttk.Notebook(root)
-        self.notebook.pack(fill="both", expand=True, padx=10, pady=10)
+        self.notebook.pack(fill="both", expand=True, padx=20, pady=(10, 20))
         self.tabs = []
         self.missions = missions
 
@@ -16,10 +16,9 @@ class AppTabHandler:
         # TODO: remove print statement
         pprint.pprint(self.missions)  # print missions nicely
 
-        # TODO: pass filtered missions to tabs
-        # suggestion: create business logic functions in the domain module
+        # Pass missions to each tab
         for Tab in tab_types:
-            self.__add_tab(Tab(self.notebook))
+            self.__add_tab(Tab(self.notebook, self.missions))
 
     def __add_tab(self, tab):
         self.notebook.add(tab.frame, text=self.__get_tab_title(tab.title))

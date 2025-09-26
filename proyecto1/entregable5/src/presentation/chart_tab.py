@@ -4,8 +4,8 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
 
 class ChartTab(AppTab):
-    def __init__(self, parent):
-        super().__init__(parent, "Gráfico")
+    def __init__(self, parent, missions):
+        super().__init__(parent, "Gráfico", missions)
         self.__set_content()
 
     def __set_content(self):
