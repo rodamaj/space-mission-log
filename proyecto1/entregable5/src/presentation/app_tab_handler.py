@@ -13,10 +13,6 @@ class AppTabHandler:
     def set_tabs(self, tab_types):
         """Creates tabs with the given types and adds them"""
 
-        # TODO: remove print statement
-        pprint.pprint(self.missions)  # print missions nicely
-
-        # Pass missions to each tab
         for Tab in tab_types:
             self.__add_tab(Tab(self.notebook, self.missions))
 

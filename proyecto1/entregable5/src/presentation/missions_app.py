@@ -1,5 +1,8 @@
 import tkinter as tk
 from tkinter import ttk
+from tkinter import messagebox
+import threading
+import queue
 
 from domain.get_mission_count import get_mission_count, MissionCountCriteria
 from .app_tab_handler import AppTabHandler
@@ -20,13 +23,17 @@ class MissionsApp:
         self.root.geometry("900x250")
         self.root.configure(bg="#B9E5E8")
 
+        self.queue = queue.Queue()
+        self.loading_window = None
+        self.status_var = tk.StringVar(master=self.root, value="Cargando archivo…")
+
         # Configure modern style
         self.style = ttk.Style()
         self.style.theme_use("clam")
         self.__configure_styles()
 
         # launch picker
-        FileSelectorWindow(self.root, self.__continue_to_gui)
+        FileSelectorWindow(self.root, on_close=self.__continue_to_gui)
 
     def __continue_to_gui(self, filename=None):
         if not filename:
@@ -34,16 +41,87 @@ class MissionsApp:
             # TODO: display GUI error
             return
 
-        try:
-            with open(filename, "r", encoding="utf-8") as file:
-                missions = get_missions(file.read())
-        except Exception as e:
-            print(f"Error: {e}")
-            # TODO: display GUI error
+        # show a loading window while we parse in background
+        self.__show_loading()
+
+        def process_file(path):
+            try:
+                # Heavy work: read and parse
+                with open(path, "r", encoding="utf-8") as f:
+                    text = f.read()
+                missions = get_missions(text)
+                # Send result back to UI thread
+                self.queue.put(("ok", missions))
+            except Exception as e:
+                self.queue.put(("error", e))
+
+        # start background thread (daemon so it won't block app exit)
+        threading.Thread(target=process_file, args=(filename,), daemon=True).start()
+        # start polling the queue for results/progress
+        self.__poll_queue()
+
+    def __show_loading(self):
+        if self.loading_window is not None:
             return
 
-        self.root.withdraw()
-        self.__set_main_window(missions)
+        window = tk.Toplevel(self.root)
+        window.title("Cargando…")
+        window.geometry("360x120")
+        window.configure(bg="#B9E5E8")
+        window.transient(self.root)
+        window.grab_set()
+
+        label = tk.Label(
+            window,
+            textvariable=self.status_var,
+            bg="#B9E5E8",
+            fg="#4A628A",
+            font=("Segoe UI", 12, "bold"),
+        )
+        label.pack(expand=True, fill="both", padx=20, pady=20)
+
+        bar = ttk.Progressbar(window, mode="indeterminate")
+        bar.pack(fill="x", padx=20, pady=(0, 20))
+        bar.start(10)
+        self.loading_window = window
+
+    def __hide_loading(self):
+        if self.loading_window is not None:
+            try:
+                self.loading_window.destroy()
+            except Exception:
+                pass
+            self.loading_window = None
+
+    def __poll_queue(self):
+        """Poll results coming from process file thread without blocking the UI."""
+        try:
+            while True:
+                msg_type, payload = self.queue.get_nowait()
+                if msg_type == "ok":
+                    missions = payload
+                    # close loading UI and advance to main window
+                    self.__hide_loading()
+                    self.root.withdraw()
+                    self.__set_main_window(missions)
+                    return
+
+                elif msg_type == "error":
+                    self.__hide_loading()
+                    messagebox.showerror(
+                        "Error al cargar el archivo",
+                        f"Ocurrió un problema al leer o procesar el archivo.\n\nDetalle: {payload}",
+                    )
+                    return
+
+                elif msg_type == "progress":
+                    self.status_var.set(str(payload))
+
+        except queue.Empty:
+            pass
+
+        # poll every 50 ms (~20 times a second)
+        self.root.after(50, self.__poll_queue)
 
     def __configure_styles(self):
         """Configure UI styles"""
@@ -158,7 +236,6 @@ class MissionsApp:
         header_frame = tk.Frame(main_window, bg="#7AB2D3", height=100)
         header_frame.pack(fill="x", padx=20, pady=(20, 0))
 
-        # Title section
         title_frame = tk.Frame(header_frame, bg="#7AB2D3")
         title_frame.pack(expand=True, fill="both")
 
@@ -198,7 +275,9 @@ class MissionsApp:
         )
 
         main_window.wait_window()
-        self.root.destroy()
+
+        # once the main window is closed, return to file picker
+        self.root.deiconify()
 
     def run(self):
         """Run the application"""
