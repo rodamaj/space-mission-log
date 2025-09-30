@@ -263,14 +263,15 @@ class MissionsApp:
         mission_count_label.pack(pady=(0, 20))
 
         self.tab_handler = AppTabHandler(main_window, missions)
+        # order established in the asssignment description
         self.tab_handler.set_tabs(
             [
-                GeneralMetricsTab,
                 MissionListTab,
                 UsersTab,
-                ResourcesTab,
                 ChartTab,
+                ResourcesTab,
                 FilterTab,
+                GeneralMetricsTab,
             ]
         )
 

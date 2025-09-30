@@ -5,7 +5,7 @@ from domain.get_mission_count import get_mission_count, MissionCountCriteria
 
 class GeneralMetricsTab(AppTab):
     def __init__(self, parent, missions):
-        super().__init__(parent, "Métricas generales", missions)
+        super().__init__(parent, "Métricas generales (Extra)", missions)
         self.__set_content()
 
     def __set_content(self):
