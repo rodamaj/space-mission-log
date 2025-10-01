@@ -1,3 +1,4 @@
+from domain.get_mission_pair import get_mission_pair
 from .app_tab import AppTab
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
@@ -9,10 +10,7 @@ class ChartTab(AppTab):
         self.__set_content()
 
     def __set_content(self):
-        # TODO: make this dynamic with the data from the file
-        # random data for the chart
-        x = ["pending", "failed", "completed"]
-        y = [10, 4, 12]
+        x, y = get_mission_pair(self.missions, "status")
         colors = ["skyblue", "salmon", "lightgreen"]
 
         fig = Figure(figsize=(10, 8), dpi=100)
