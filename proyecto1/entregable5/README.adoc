@@ -35,17 +35,11 @@ entregable5/
 │       ├── resources_tab.py            # Pestaña de recursos
 │       └── users_tab.py                # Pestaña de análisis por usuarios
 │   ├── main.py                         # Punto de entrada de la aplicación
-│   ├── makefile                        # Archivo para automatización de tareas
 │   ├── bitacora_misiones_5_error.txt   # Archivo de texto con 5 errores en las misiones
 │   └── bitacora_misiones_10000.txt     # Archivo de texto con las misiones
+├── makefile                            # Archivo para automatización de tareas
 └── readme.adoc                         # Este archivo README describe el entregable 5
 ```
-
-== Funcionalidades implementadas
-
-=== 
-
-
 
 == Compilación y ejecución
 
@@ -73,7 +67,7 @@ make help
 
 ```bash
 # Desde la carpeta src del proyecto
-cd entregable3/src
+cd entregable5/src
 
 # Ejecutar con Python
 python3 main.py
@@ -85,9 +79,9 @@ python main.py
 == Uso de la aplicación
 
 1. **Iniciar aplicación**: Usar cualquiera de los métodos de ejecución.
-2. **Procesamiento automático**: La aplicación va a pedir un archivo que sirva como bitacora para analizarlo.
-3. **Ver resultados**: Se desplaeiga la infromación de las misiones procesadas en una interfaz gráfica.
-4. **Errores**: Si hay errores en el archivo, se muestran en la consola.
+2. **Procesamiento automático**: La aplicación va a pedir un archivo que sirva como bitácora para analizarlo.
+3. **Ver resultados**: Se desplega la información de las misiones procesadas en una interfaz gráfica.
+4. **Errores**: Si hay errores en el archivo, se muestra en una ventana emergente.
 
 
 == Créditos
