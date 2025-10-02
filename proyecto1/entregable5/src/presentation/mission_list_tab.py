@@ -43,25 +43,57 @@ class MissionListTab(AppTab):
         self.mission_tree.column("usuario", width=120, anchor="center")
         self.mission_tree.column("estado", width=120, anchor="center")
 
-        # populate with real mission data
-        for i, mission in enumerate(self.missions, 1):
-            # format date
+        # Group missions by name to avoid repetition
+        mission_groups = {}
+        for mission in self.missions:
+            mission_name = mission.mission_name
+            if mission_name not in mission_groups:
+                mission_groups[mission_name] = {
+                    'executions': [],  # List of executions with date and result
+                    'users': set()
+                }
+            
+            group = mission_groups[mission_name]
+            
+            # Format date with time if available
             date_str = mission.date.strftime("%Y-%m-%d") if mission.date else "N/A"
-
-            # format time if available
             if mission.time:
                 date_str += f" {mission.time.strftime('%H:%M')}"
-
-            # get status or default
+            
+            # get status exactly as parsed - all status values are distinct
+            # Possible values from lexer: true, false, ok, fail, Pendiente, Fallido, Completado
+            # ALL are treated as completely different values
             status = mission.status if mission.status else "Sin estado"
+            
+            # Add execution with date and result
+            group['executions'].append({
+                'date': date_str,
+                'result': status,
+                'user': mission.username
+            })
+            group['users'].add(mission.username)
 
+        # populate with grouped mission data (no repetition)
+        for i, (mission_name, group) in enumerate(mission_groups.items(), 1):
+            users_str = ", ".join(sorted(group['users']))
+            
             # insert mission as top-level item
             mission_item = self.mission_tree.insert(
                 "",
                 "end",
-                text=f"#{i:03d} {mission.mission_name}",
-                values=(date_str, mission.username, status),
+                text=f"#{i:03d} {mission_name}",
+                values=("", users_str, f"{len(group['executions'])} ejecuciones"),
             )
+
+            # add executions as sublista - fechas con sus respectivos resultados
+            if group['executions']:
+                for execution in group['executions']:
+                    self.mission_tree.insert(
+                        mission_item,
+                        "end",
+                        text=f"  {execution['date']}",
+                        values=("", execution['user'], execution['result']),
+                    )
 
             # add objectives as children if available
             if mission.objectives:
