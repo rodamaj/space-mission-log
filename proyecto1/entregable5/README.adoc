@@ -19,7 +19,8 @@ entregable5/
 │       ├── mission_lexer.py            # Analizador léxico con las reglas de tokens
 │       └── mission_parser.py           # Analizador sintáctico con las reglas de gramática
 │   ├── domain/
-│       ├── get_mission_count.py        # Recibe las misiones y revisa el estado general de las mismas.
+│       ├── get_mission_pair.py         # Recibe las misiones y obtienen pares de un objetivo especifico para crear gráficos
+│       ├── get_mission_count.py        # Recibe las misiones y revisa el estado general de las mismas
 │       ├── get_mission_resources.py    # Recibe las misiones y obtienen los recursos de la lista
 │       ├── get_missions.py             # Se encarga de procesar la bitácora y extraer las misiones
 │       └── mission.py                  # Clase de datos para representar una misión

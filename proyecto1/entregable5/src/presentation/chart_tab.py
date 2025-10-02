@@ -26,4 +26,4 @@ class ChartTab(AppTab):
         canvas = FigureCanvasTkAgg(fig, master=self.frame)
         canvas.draw()
         # placing the canvas on the Tkinter window
-        canvas.get_tk_widget().pack()
+        canvas.get_tk_widget().pack(fill="both", expand=True)
