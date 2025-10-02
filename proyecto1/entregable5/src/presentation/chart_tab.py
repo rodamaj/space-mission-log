@@ -46,7 +46,7 @@ class ChartTab(AppTab):
         x, y = get_mission_pair(self.missions, target)
 
         norm = np.linspace(0, 1, len(x))
-        colors = cm.tab30(norm)
+        colors = cm.tab20(norm)
 
         fig = Figure(figsize=(12, 8), dpi=100)
         ax = fig.add_subplot(111)

@@ -37,8 +37,8 @@ entregable5/
 │       └── users_tab.py                # Pestaña de análisis por usuarios
 │   ├── main.py                         # Punto de entrada de la aplicación
 │   ├── bitacora_misiones_5_error.txt   # Archivo de texto con 5 errores en las misiones
-│   ├── bitacora_misiones_10000.txt     # Archivo de texto con las misiones
-│   └── makefile                            # Archivo para automatización de tareas
+│   └──  bitacora_misiones_10000.txt     # Archivo de texto con las misiones
+├── makefile                            # Archivo para automatización de tareas
 └── readme.adoc                         # Este archivo README describe el entregable 5
 ```
 
