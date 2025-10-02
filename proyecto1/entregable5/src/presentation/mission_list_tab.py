@@ -1,5 +1,6 @@
 from .app_tab import AppTab
 from tkinter import ttk
+from datetime import datetime, time as dtime, date as ddate
 
 
 class MissionListTab(AppTab):
@@ -49,77 +50,93 @@ class MissionListTab(AppTab):
             mission_name = mission.mission_name
             if mission_name not in mission_groups:
                 mission_groups[mission_name] = {
-                    'executions': [],  # List of executions with date and result
-                    'users': set()
+                    "executions": [],  # each execution keeps its own metadata
+                    "users": set(),
                 }
-            
+
             group = mission_groups[mission_name]
-            
+
             # Format date with time if available
-            date_str = mission.date.strftime("%Y-%m-%d") if mission.date else "N/A"
+            date_str = mission.date.strftime("%Y-%m-%d")
             if mission.time:
                 date_str += f" {mission.time.strftime('%H:%M')}"
-            
+
             # get status exactly as parsed - all status values are distinct
             # Possible values from lexer: true, false, ok, fail, Pendiente, Fallido, Completado
             # ALL are treated as completely different values
-            status = mission.status if mission.status else "Sin estado"
-            
-            # Add execution with date and result
-            group['executions'].append({
-                'date': date_str,
-                'result': status,
-                'user': mission.username
-            })
-            group['users'].add(mission.username)
+            status = mission.status
+
+            # Build a sortable datetime; if time is missing, use 00:00
+            _time = mission.time or dtime.min
+            sort_dt = datetime.combine(mission.date, _time)
+
+            # Stash this execution with its own objectives/resources, if any
+            group["executions"].append(
+                {
+                    "date": date_str,
+                    "result": status,
+                    "user": mission.username,
+                    "objectives": list(mission.objectives or []),
+                    "resources": list(mission.resources or []),
+                    "sort_dt": sort_dt,
+                }
+            )
 
         # populate with grouped mission data (no repetition)
         for i, (mission_name, group) in enumerate(mission_groups.items(), 1):
-            users_str = ", ".join(sorted(group['users']))
-            
             # insert mission as top-level item
             mission_item = self.mission_tree.insert(
                 "",
                 "end",
                 text=f"#{i:03d} {mission_name}",
-                values=("", users_str, f"{len(group['executions'])} ejecuciones"),
+                values=("", "", f"{len(group['executions'])} ejecuciones"),
             )
 
-            # add executions as sublista - fechas con sus respectivos resultados
-            if group['executions']:
-                for execution in group['executions']:
-                    self.mission_tree.insert(
+            # add each execution as an expandable child row
+            # The date is placed in the 'fecha' column (values[0])
+            if group["executions"]:
+                for exec_idx, execution in enumerate(
+                    sorted(
+                        group["executions"], key=lambda e: e["sort_dt"], reverse=True
+                    ),
+                    1,
+                ):
+                    exec_item = self.mission_tree.insert(
                         mission_item,
                         "end",
-                        text=f"  {execution['date']}",
-                        values=("", execution['user'], execution['result']),
+                        text=f"  Ejecución {exec_idx:03d}",
+                        values=(
+                            execution["date"],
+                            execution["user"],
+                            execution["result"],
+                        ),
                     )
 
-            # add objectives as children if available
-            if mission.objectives:
-                objectives_parent = self.mission_tree.insert(
-                    mission_item, "end", text="Objetivos", values=("", "", "")
-                )
-                for objective in mission.objectives:
-                    self.mission_tree.insert(
-                        objectives_parent,
-                        "end",
-                        text=f"  {objective}",
-                        values=("", "", ""),
-                    )
+                    # add objectives as children of this execution (if any)
+                    if execution["objectives"]:
+                        objectives_parent = self.mission_tree.insert(
+                            exec_item, "end", text="Objetivos", values=("", "", "")
+                        )
+                        for objective in execution["objectives"]:
+                            self.mission_tree.insert(
+                                objectives_parent,
+                                "end",
+                                text=f"  {objective}",
+                                values=("", "", ""),
+                            )
 
-            # add resources as children if available
-            if mission.resources:
-                resources_parent = self.mission_tree.insert(
-                    mission_item, "end", text="Recursos", values=("", "", "")
-                )
-                for resource in mission.resources:
-                    self.mission_tree.insert(
-                        resources_parent,
-                        "end",
-                        text=f"  {resource}",
-                        values=("", "", ""),
-                    )
+                    # add resources as children of this execution (if any)
+                    if execution["resources"]:
+                        resources_parent = self.mission_tree.insert(
+                            exec_item, "end", text="Recursos", values=("", "", "")
+                        )
+                        for resource in execution["resources"]:
+                            self.mission_tree.insert(
+                                resources_parent,
+                                "end",
+                                text=f"  {resource}",
+                                values=("", "", ""),
+                            )
 
         # a scrollbar for this tab
         scrollbar = ttk.Scrollbar(

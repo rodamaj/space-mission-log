@@ -250,9 +250,8 @@ class MissionsApp:
 
         # Add mission statistics as subtitle
         total_count, _ = get_mission_count(missions)
-        _, success_rate = get_mission_count(missions, MissionCountCriteria.SUCCESS)
 
-        stats_text = f"Misiones cargadas: {total_count} | Tasa de éxito: {success_rate:.1f}% | Base de datos actualizada"
+        stats_text = f"Misiones cargadas: {total_count} | Base de datos actualizada"
         mission_count_label = tk.Label(
             title_frame,
             text=stats_text,
