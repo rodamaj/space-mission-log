@@ -15,10 +15,10 @@ run:
 # Limpiar archivos temporales
 clean:
 	@echo "Limpiando archivos temporales..."
-	find . -type f -name "src/*.pyc" -delete
-	find . -type d -name "src/__pycache__" -delete
-	find . -type f -name "src/parser.out" -delete
-	find . -type f -name "src/parsetab.py" -delete
+	find . -type f -name "*.pyc" -delete
+	find . -type d -name "__pycache__" -delete
+	find . -type f -name "parser.out" -delete
+	find . -type f -name "parsetab.py" -delete
 
 # Mostrar ayuda
 help:
