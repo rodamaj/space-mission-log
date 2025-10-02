@@ -10,7 +10,7 @@ from domain.mission import Mission
 def p_log_file(p):
     "log_file : mission_list"
     p[0] = p[1]  # make the list the initial production value
-    print("Log input parsed successfully")
+    print("Log input parsed")
 
 
 # === Mission productions ===
@@ -247,11 +247,23 @@ def p_empty(p):
 
 def p_error(p):
     if p:
-        raise SyntaxError(
-            f"Syntax error at '{p.value}', pos '{p.lineno}', type '{p.type}'"
-        )
+        try:
+            msg = f"Syntax error at '{p.value}', pos '{p.lineno}', type '{p.type}'"
+        except Exception:
+            msg = "Syntax error at an unknown token"
+        # accumulate for a summary exception after parsing completes
+        if not hasattr(parser, "error_list"):
+            parser.error_list = []
+        parser.error_list.append(msg)
+
+        # tell ply we've handled the error; continue using global yacc state
+        parser.errok()
+
     else:
-        raise SyntaxError("Syntax error at EOF")
+        msg = "Syntax error at EOF"
+        if not hasattr(parser, "error_list"):
+            parser.error_list = []
+        parser.error_list.append(msg)
 
 
 # === Parser initialization ===
@@ -261,4 +273,13 @@ parser = yacc.yacc(debug=True)
 
 
 def parse(log_input):
-    return parser.parse(log_input, lexer=lexer)
+    # reset error accumulator for this run
+    parser.error_list = []
+    result = parser.parse(log_input, lexer=lexer, tracking=True)
+
+    if getattr(parser, "error_list", []):
+        # summarize all errors after completing the parse
+        raise SyntaxError(
+            "Parsing finished with errors:\n" + "\n".join(parser.error_list)
+        )
+    return result
