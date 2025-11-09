@@ -1,29 +1,44 @@
-from course import Course
-from schedule import Schedule
-import schedule_metrics as metrics
-import schedule_validator as validator
 import brute_force_generator as generator
+from course_reader import load_courses_from_csv
 
 
 class TimetablingApp:
 
-    def __init__(self):
-        self.preference = None  # 'am' o 'pm'
-        self.courses = []
-
-    def set_preference(self, preference):
-        self.preference = preference.lower()
-
-    def find_best_schedule(self):
-        return generator.find_best_schedule(self.courses, self.preference)
-
-    def get_schedule_stats(self, schedule):
-        return {
-            "days": metrics.count_days(schedule),
-            "gaps": metrics.count_gaps(schedule),
-            "has_lunch": validator.has_lunch_break(schedule),
-            "avg_start_time": metrics.average_start_time(schedule),
-        }
-
     def run(self):
-        pass
+        print("Generador de Horarios Universitarios")
+        print("-" * 60)
+
+        print("Cargando cursos...")
+        all_courses = load_courses_from_csv("horarios.csv")
+
+        while True:
+            pref = input("Indique su preferencia de horario (am/pm): ").strip().lower()
+            if pref in ["am", "pm"]:
+                break
+            print("Por favor ingresa 'am' o 'pm'")
+
+        courses = []
+        while True:
+            course = (
+                input(
+                    "Ingrese el código de un curso a agregar (sin guion) o 'done' sin comillas para terminar: "
+                )
+                .strip()
+                .upper()
+            )
+            if course == "DONE":
+                break
+            elif course in all_courses.keys():
+                courses.append(all_courses[course])
+                print(f"Curso agregado: {all_courses[course].name}")
+            else:
+                print("Lo sentimos, el curso no está registrado.")
+
+        print("\nBuscando el mejor horario...")
+        best_schedule = generator.find_best_schedule(courses, pref)
+
+        if best_schedule is None:
+            print("\nNo se encontró ningún horario válido.")
+        else:
+            best_schedule.display()
+            best_schedule.display_statistics()
