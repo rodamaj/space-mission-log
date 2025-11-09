@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 @dataclass
 class TimeSlot:
-    day: str  # 'monday', 'tuesday', etc.
+    day: str  # 'M', 'K', etc.
     start_time: int  # 7, 8, ..., 23
     end_time: int  # 7, 8, ..., 23
 
@@ -11,6 +11,4 @@ class TimeSlot:
         if self.day != other.day:
             return False
 
-        return not (
-            self.end_time <= other.start_time or self.start_time >= other.end_time
-        )
+        return self.end_time > other.start_time and self.start_time < other.end_time

@@ -6,6 +6,7 @@ from time_slot import TimeSlot
 class Group:
     id: int  # 1, 2, etc.
     course_code: str  # 'ci0110', 'ma1005', etc.
+    professors: list[str]  # lista de profesores
     slots: list[TimeSlot]  # L-J, K-V, etc.
 
     def conflicts_with(self, other: "Group") -> bool:
