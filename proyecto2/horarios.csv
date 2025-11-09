@@ -1,0 +1,412 @@
+Curso,Sigla,Grupo,Profesor,Horario
+Estructuras Discretas,CI0111,1,Vargas Carlos,L 10-12;J 9-12
+Estructuras Discretas,CI0111,2,Piedra Antonio,K 10-12;V 9-12
+Estructuras Discretas,CI0111,3,Cabezas Daniel,L 7-10;J 7-9
+Estructuras Discretas,CI0111,4,Piedra Antonio,K 13-16;V 13-15
+Estructuras Discretas,CI0111,5,Cabezas Daniel,L 10-12;J 9-12
+Estructuras Discretas,CI0111,6,Cabezas Daniel,K 7-10;V 7-9
+Programación I,CI0112,1,Rojas Alberto,K 13-16;V 13-15
+Programación I,CI0112,2,Lara Adrián,K 7-10;V 7-9
+Programación I,CI0112,3,Rojas Alberto,K 16-18;V 15-18
+Programación I,CI0112,4,Casasola Edgar,L 13-16;J 13-15
+Programación I,CI0112,5,Barquero Alexander,K 13-16;V 13-15
+Programación I,CI0112,6,Casasola Edgar,L 16-18;J 15-18
+Programación I,CI0112,7,Ciccio José Antonio,L 16-18;J 15-18
+Programación I,CI0112,8,Pandolfi Mauricio,K 7-9;V 7-10
+Programación I,CI0112,9,Brenes Katya,K 10-12;V 9-12
+Programación I,CI0112,10,Li Rodrigo,L 7-10;J 7-9
+Programación II,CI0113,2,Muñoz Alejandro,L 16-18;J 15-18
+Programación II,CI0113,3,Murcia Maeva,K 13-16;V 13-15
+Programación II,CI0113,4,Solís Hansell,K 10-12;V 9-12
+Programación II,CI0113,5,Esquivel Jonathan,K 16-18;V 15-18
+Fundamentos de Arquitectura,CI0114,3,Zúñiga Alejandro,L 7-10;J 7-9
+Fundamentos de Arquitectura,CI0114,4,Baltodano William,K 7-10;V 7-9
+Probabilidad y Estadística,CI0115,1,Ramírez Kryscia,L 7-10;J 7-9
+Probabilidad y Estadística,CI0115,2,Ramírez Kryscia,L 10-12;J 9-12
+Probabilidad y Estadística,CI0115,3,Segura Rafael,K 18-21;V 18-20
+Análisis de Algoritmos y Estructuras de Datos,CI0116,1,Berrocal Allan,K 7-10;V 7-9
+Análisis de Algoritmos y Estructuras de Datos,CI0116,2,Berrocal Allan,K 13-16;V 13-15
+Análisis de Algoritmos y Estructuras de Datos,CI0116,3,Esquivel Jonathan,L 13-16;J 13-15
+Análisis de Algoritmos y Estructuras de Datos,CI0116,4,Esquivel Jonathan,L 16-18;J 15-18
+Análisis de Algoritmos y Estructuras de Datos,CI0116,5,Solano Braulio,L 10-12;J 9-12
+Programación Paralela y Concurrente,CI0117,1,Hidalgo Jeisson,K 10-12;V 9-12
+Programación Paralela y Concurrente,CI0117,2,Arroyo Francisco,K 16-18;V 15-18
+Programación Paralela y Concurrente,CI0117,3,Arroyo Francisco,K 10-12;V 9-12
+Programación Paralela y Concurrente,CI0117,5,Ruczica Josef,L 7-10;J 7-9
+Lenguaje Ensamblador,CI0118,1,Quesada Luis,L 10-12;J 9-12
+Lenguaje Ensamblador,CI0118,2,Vargas Carlos,L 13-16;J 13-15
+Lenguaje Ensamblador,CI0118,3,Angulo Sleyter,K 7-10;V 7-9
+Lenguaje Ensamblador,CI0118,4,Vargas Carlos,K 13-16;V 13-15
+Lenguaje Ensamblador,CI0118,5,Zeledón Peter,L 18-21;J 18-20
+P.I. de Arquitectura y Ensamblador,CI0119,1,Angulo Sleyter,M 7-9
+P.I. de Arquitectura y Ensamblador,CI0119,2,Solano Braulio,L 8-10
+P.I. de Arquitectura y Ensamblador,CI0119,3,Baltodano William,M 7-9
+P.I. de Arquitectura y Ensamblador,CI0119,4,Angulo Sleyter,M 10-12
+P.I. de Arquitectura y Ensamblador,CI0119,5,Zeledón Peter,M 17-19
+Arquitectura de Computadoras,CI0120,1,Anglada Leonor,L 10-12;J 9-12
+Redes de Comunicación de Datos,CI0121,1,Alpízar Amanda,V 18-21
+Redes de Comunicación de Datos,CI0121,5,Murcia Maeva,M 16-19
+Redes de Comunicación de Datos,CI0121,6,Arroyo Francisco,M 13-16
+Sistemas Operativos,CI0122,1,Hernández Tracy,K 18-21
+Sistemas Operativos,CI0122,5,Gang Ricardo,J 15-18
+Sistemas Operativos,CI0122,6,Gang Ricardo,J 15-18
+P.I. de Redes y Sistemas Operativos,CI0123,1,Alpízar Amanda;Hernández Tracy;Murcia Maeva,K 16-18;V 15-18
+P.I. de Redes y Sistemas Operativos,CI0123,5,Murcia Maeva;Gang Ricardo,K 10-12;V 9-12
+P.I. de Redes y Sistemas Operativos,CI0123,6,Arroyo Francisco;Gang Ricardo;Mora Ariel,K 13-16;V 13-15
+Computabilidad y Complejidad,CI0124,1,Murillo Maureen,L 7-10;J 7-9
+Computabilidad y Complejidad,CI0124,2,Murillo Maureen,L 10-12;J 9-12
+Desempeño y Experimentación,CI0125,1,Mora Ariel,K 16-18;V 15-18
+Ingeniería de Software,CI0126,1,Kühlmann Erik;Quesada Cristian,L 10-12;J 9-12
+Ingeniería de Software,CI0126,2,Obando Rebeca,L 18-21;J 18-20
+Bases de Datos,CI0127,1,Salas Luis Carlos,L 16-18;J 15-18
+Bases de Datos,CI0127,2,Sánchez Ricardo,L 7-10;J 7-9
+Inteligencia Artificial,CI0129,2,González Rubén,K 16-19;V 16-18
+P.I. de Ingeniería y Bases de Datos,CI0128,1,Kühlmann Erik;Salas Luis Carlos,M 10-13
+P.I. de Ingeniería y Bases de Datos,CI0128,2,Obando Rebeca;Sánchez Ricardo,M 17-20
+Métodos de Modelado y Optimización,CI0130,1,Hernández Raúl,L 18-21;J 18-20
+Métodos de Modelado y Optimización,CI0130,2,Piedra Antonio,K 7-10;V 7-9
+Diseño de Experimientos,CI0131,1,Díaz Ignacio,K 13-16;V 13-15
+Computación y Sociedad,CI0133,1,Selva Alejandra,L 7-10;J 7-9
+Computación y Sociedad,CI0133,2,Lemaitre Roberto,K 18-21;V 18-20
+Computación y Sociedad,CI0133,3,Barquero Alexander,K 10-12;V 9-12
+Investigación en Ciencias de la Computación,CI0134,1,Hidalgo Jeisson,L 10-12;J 9-12
+Interacción Humano-Computador,CI0135,1,Murillo Isabel,L 7-10;J 7-9
+Diseño de Software,CI0136,1,Salazar Daniel,K 7-10;V 7-9
+Desarrollo de Aplicaciones Web,CI0137,1,Múñoz Alejandro,K 13-16;V 13-15
+Integración de Infraestructura de TI,CI0138,1,Mora Ariel,L 10-12;J 9-12
+Administración de Proyectos,CI0139,1,Hernández Carmen,M 16-19;V 13-15
+Calidad del Software,CI0140,1,Murillo Isabel,L 10-12;J 9-12
+Calidad del Software,CI0140,2,Silva Gabriel,M 7-9;V 7-10
+Bases de Datos Avanzadas,CI0141,1,Mata Luis,L 7-10;J 7-9
+Bases de Datos Avanzadas,CI0141,3,Salas Luis Carlos,L 18-21;J 18-20
+Bases de Datos Avanzadas,CI0141,4,Sleyter Angulo,L 7-10;J 7-9
+Pruebas de Software,CI0142,2,González Rubén,L 16-18;J 16-19
+Seguridad de Sistemas Computacionales,CI0143,1,Villalón Ricardo,K 16-18;V 15-18
+Seguridad de Sistemas Computacionales,CI0143,2,Duarte Mauricio,K 16-18;V 15-18
+Compiladores,CI0146,1,Moya Sergio,L 16-18;J 15-18
+Práctica Supervisada,CI0156,2,Angulo Sleyter,L 18-21;J 19-21
+Práctica Profesional,CI0164,2,Quesada Cristian,L 18-21;J 19-21
+Aprendizaje automático,CI0148,1,Calvo Christian,K 16-18;V 15-18
+Computación en la Nube,CI0159,1,Noguera Victor,K 18-21;V 18-20
+Robótica,CI0160,1,Mora Ariel;Ramirez Kryscia,L 13-16;J 13-15
+Apreciación de Cine,EG0313,1,Cortés María Lourdes,K 10-13
+Apreciación de Cine,EG0313,2,Rodríguez Leda,J 7-10
+Apreciación de Cine,EG0313,1,Soto Abileny,L 7-10
+Apreciación de Cine,EG0313,2,Sanabria Carolina,L 10-13
+Apreciación de Cine,EG0313,3,Velázquez Patricia,L 13-16
+Apreciación de Cine,EG0313,4,Salas Bértold,L 16-19
+Apreciación de Cine,EG0313,5,Alfaro Amanda,K 10-13
+Apreciación de Cine,EG0313,6,Rodríguez Leda,K 13-16
+Apreciación de Cine,EG0313,7,Ramírez Ángela,K 16-19
+Apreciación de Cine,EG0313,8,Soto Abileny,M 7-10
+Apreciación de Cine,EG0313,9,Alfaro Amanda,M 10-13
+Apreciación de Cine,EG0313,10,Cortés María Lourdes,M 17-20
+Apreciación de Cine,EG0313,11,Soto Abileny,J 7-10
+Apreciación de Cine,EG0313,12,Alfaro Amanda,J 10-13
+Apreciación de Cine,EG0313,13,Cortés María Lourdes,J 16-19
+Apreciación de Cine,EG0313,14,Ramírez Ángela,V 7-10
+Apreciación de Cine,EG0313,15,Soto Abileny,V 10-13
+Apreciación Literaria,EG0316,1,Montero Haydeé Rebeca,L 13-16
+Apreciación Literaria,EG0316,2,Morales Aysha,K 10-13
+Apreciación Literaria,EG0316,3,Montero Haydeé Rebeca,K 13-16
+Apreciación Literaria,EG0316,4,Méndez Grettel,K 16-19
+Apreciación Literaria,EG0316,5,Cordero Amadeo,M 7-10
+Apreciación Literaria,EG0316,6,Morales Aysha,M 10-13
+Apreciación Literaria,EG0316,7,Morales Aysha,J 10-13
+Apreciación Literaria,EG0316,9,Steiner María de los Ang.,J 19-22
+Apreciación Literaria,EG0316,11,Steiner María de los Ang.,V 13-16
+Apreciación Literaria,EG0316,12,Cambronero Juan Pablo,V 7-10
+Apreciación Literaria,EG0316,1,Alzate Bertha Gladys,L 9-12
+Apreciación Literaria,EG0316,2,Cordero Amadeo,K 9-12
+Apreciación Literaria,EG0316,3,Alzate Bertha Gladys,M 9-12
+Apreciación Literaria,EG0316,4,Morales Aysha,V 9-12
+Apreciación Literaria,EG0316,1,Sancho Leonardo,K 13-16
+Apreciación Literaria,EG0316,2,Sancho Leonardo,M 7-10
+Apreciación Literaria,EG0316,3,Cortés Carlos,V 10-13
+Taller de Caricatura,EG0321,1,Rossi Ana Cristina,K 10-13
+Taller de Caricatura,EG0321,2,Mora Luis Diego,M 10-13
+Taller de Caricatura,EG0321,3,Cortés Carlos,M 17-20
+Taller de Caricatura,EG0321,1,Delgado Jonatan,L 13-16
+Taller de Caricatura,EG0321,2,Parra Carolina,M 7-10
+Taller de Caricatura,EG0321,3,Delgado Jonatan,M 10-13
+Taller de Caricatura,EG0321,4,Zavaleta Eugenia,J 13-16
+Taller de Caricatura,EG0321,5,Parra Carolina,V 10-13
+Taller de Caricatura,EG0321,6,Fallas Daniel,K 17-20
+Taller de Caricatura,EG0321,7,Fallas Daniel,J 10-13
+Taller de Caricatura,EG0321,1,Delgado Jonatan,K 10-13
+Taller de Caricatura,EG0321,2,Delgado Jonatan,K 13-16
+Taller de Caricatura,EG0321,1,Esquivel Arcadio,L 17-20
+Taller de Caricatura,EG0321,2,Esquivel Arcadio,K 16-19
+Taller de Caricatura,EG0321,3,Esquivel Arcadio,M 17-20
+Taller de Caricatura,EG0321,4,Esquivel Arcadio,J 16-19
+Apreciación Musical,EG0323,1,Rojas Ivette,L 16-19
+Apreciación Musical,EG0323,2,Acuña Alejandro,K 10-13
+Apreciación Musical,EG0323,3,Rojas Ivette,K 16-19
+Apreciación Musical,EG0323,4,Rojas Ivette,M 10-13
+Apreciación Musical,EG0323,5,Ramos Calio,M 19-22
+Apreciación Musical,EG0323,6,Camacho Marvin,J 10-13
+Apreciación Musical,EG0323,1,Morales Alejandro,L 16-19
+Apreciación Musical,EG0323,2,Mora Didier,J 13-16
+Apreciación Musical,EG0323,1,Montero Haydeé Rebeca,J 9-12
+Apreciación Musical,EG0323,2,Montero Haydeé Rebeca,J 13-16
+Apreciación Musical,EG0323,1,Jiménez Javier,K 7-10
+Apreciación Musical,EG0323,2,Jiménez Javier,J 7-10
+Apreciación Musical,EG0323,1,Ramírez Fernando,L 7-10
+Apreciación Musical,EG0323,2,Ramírez Fernando,J 7-10
+Fundamentos de Biología,RP0001,2,Sánchez Alcídes,K 13-17
+Fundamentos de Biología,RP0001,3,Sánchez Alcídes,M 7-11
+Fundamentos de Biología,RP0001,4,Elizondo Mariana,V 13-17
+Fundamentos de Matemática,RP0002,1,Morales Evelyn,K 7-11
+Fundamentos de Física,RP0007,1,Jirón Nicole,K 13-17
+Fundamentos de Cibernética,RP0006,1,Morales Ismael,M 7-11
+Fundamentos de Sociología,RP0003,1,Mena José,L 17-21
+Fundamentos de Sociología,RP0003,2,Jiménez Diana,K 11-13;V 11-13
+Fundamentos de Sociología,RP0003,3,Jiménez Diana,K 13-15;V 13-15
+Introducción a la Cultura Afroamericana,RP0016,2,Soto Vernon,L 13-17
+Introducción a la Cultura Afroamericana,RP0016,3,Solano Silvia Elena,K 9-13
+Introducción a la Cultura Afroamericana,RP0016,4,Sandí Manfred,K 13-17
+Introducción a la Cultura Afroamericana,RP0016,5,Soto Vernon,K 17-21
+Introducción a la Cultura Afroamericana,RP0016,6,Solano Silvia Elena,J 9-13
+Introducción a la Cultura Afroamericana,RP0016,7,Sandí Manfred,J 13-17
+Introducción a la Cultura Afroamericana,RP0016,8,Solano Silvia Elena,V 9-13
+Introducción a la Cultura Afroamericana,RP0016,9,Soto Vernon,V 17-21
+Arte Precolombino,RP0017,1,Morales Evelyn,L 11-13;J 11-13
+Arte Precolombino,RP0017,2,Chacon Ma. Alejandra,J 17-21
+Problemas Ecológicos,RP0010,1,De-León Dayron,L 13-17
+Introducción al Pensamiento Lógico Matemático,RP0012,1,Parra Carolina,K 9-13
+Introducción al Pensamiento Lógico Matemático,RP0012,2,Parra Carolina,J 9-13
+Imaginarios Medievales y Humanismo,RP0022,1,Barrantes Natalia,L 7-11
+Imaginarios Medievales y Humanismo,RP0022,2,Sandí Manfred,L 13-17
+Imaginarios Medievales y Humanismo,RP0022,3,Elizondo Mariana,K 7-11
+Imaginarios Medievales y Humanismo,RP0022,4,Corrales Josué,K 17-21
+Imaginarios Medievales y Humanismo,RP0022,5,Barrantes Natalia,M 7-11
+Imaginarios Medievales y Humanismo,RP0022,6,Barrantes Natalia,J 7-11
+Imaginarios Medievales y Humanismo,RP0022,7,Corrales Josué,J 13-17
+Imaginarios Medievales y Humanismo,RP0022,8,Elizondo Mariana,V 7-11
+Imaginarios Medievales y Humanismo,RP0022,9,Sandí Manfred,V 13-17
+Introducción a la Ecología Política,RP0025,1,Gólcher Ericka,M 9-13
+"Reproducción, Sexualidad y Humanismo",RP0018,1,De-León Dayron,K 11-13;V 11-13
+Derechos Humanos y Seguridad Ciudadana,SR0001,1,Vega Andrés,K 13-15
+Derechos Humanos y Seguridad Ciudadana,SR0001,2,Fernández Evelyn,M 9-11
+Derechos Humanos y Seguridad Ciudadana,SR0001,3,Barguil Éricka,J 9-11
+Derechos Humanos y Seguridad Ciudadana,SR0001,4,Barguil Éricka,J 11-13
+Derechos Humanos y Seguridad Ciudadana,SR0001,5,Víquez Ana Elena,V 9-11
+Producción y Desarrollo,SR0002,1,Carvajal Johana,L 15-17
+Producción y Desarrollo,SR0002,2,Carvajal Johana,L 17-19
+Producción y Desarrollo,SR0002,3,Carvajal Johana,K 15-17
+Producción y Desarrollo,SR0002,4,Solano José Alberto,J 17-19
+Medio Ambiente,SR0004,1,Beirute Nicole,L 9-11
+Medio Ambiente,SR0004,2,Beirute Nicole,L 11-13
+Medio Ambiente,SR0004,3,López Lesterh,K 13-15
+Medio Ambiente,SR0004,4,López Lesterh,K 15-17
+Medio Ambiente,SR0004,5,Arana David,M 7-9
+Medio Ambiente,SR0004,6,Arana David,M 9-11
+Medio Ambiente,SR0004,7,Bejarano Siany,M 9-11
+Medio Ambiente,SR0004,8,López Lesterh,J 13-15
+Medio Ambiente,SR0004,9,López Lesterh,J 15-17
+Medio Ambiente,SR0004,10,León Castillo Dayron,V 7-9
+Medio Ambiente,SR0004,11,León Castillo Dayron,V 9-11
+Patrimonio Cultural,SR0003,1,Acuña Hazel María,L 13-15
+Patrimonio Cultural,SR0003,2,Acuña Hazel María,L 15-17
+Patrimonio Cultural,SR0003,3,Beirute Nicole,J 9-11
+Patrimonio Cultural,SR0003,4,Beirute Nicole,J 11-13
+Patrimonio Cultural,SR0003,5,Guzmán Jenyel,V 7-9
+Patrimonio Cultural,SR0003,6,Guzmán Jenyel,V 9-11
+Salud Comunitaria,SR0006,1,Barboza Javier,L 9-11
+Salud Comunitaria,SR0006,2,Barboza Javier,L 11-13
+Salud Comunitaria,SR0006,3,Guevara Catty,L 13-15
+Salud Comunitaria,SR0006,4,Carmona Tatiana,K 10-12
+Salud Comunitaria,SR0006,5,Cárdenas Calixto,K 13-15
+Salud Comunitaria,SR0006,6,Cárdenas Calixto,K 15-17
+Salud Comunitaria,SR0006,7,Mora,K 17-19
+Salud Comunitaria,SR0006,8,Cárdenas Calixto,V 7-9
+Salud Comunitaria,SR0006,9,Cárdenas Calixto,V 9-11
+Salud Comunitaria,SR0006,10,Barboza Javier,V 9-11
+Salud Comunitaria,SR0006,11,Barboza Javier,V 11-13
+Educación y Sociedad,SR0005,1,Salazar Ivannia,K 9-11
+Educación y Sociedad,SR0005,2,Ugalde Maríanela,K 10-12
+Educación y Sociedad,SR0005,3,Vega Christiam,J 16-18
+Educación y Sociedad,SR0005,4,Rivera Vanessa,V 17-19
+Educación y Sociedad,SR0005,5,Rivera Vanessa,V 19-21
+Agroalimentaria,SR0007,1,Zapata Andrea,L 8-10
+Agroalimentaria,SR0007,2,San Juan Andrea,J 10-12
+Agroalimentaria,SR0007,3,Reverón Julio,V 13-15
+"Sociedad: Vida, Diálogo y Paz",SR0010,1,Robles David,L 7-9
+"Sociedad: Vida, Diálogo y Paz",SR0010,2,Robles David,L 9-11
+"Sociedad: Vida, Diálogo y Paz",SR0010,3,Beirute Nicole,M 11-13
+Derechos Humanos y Seguridad Ciudadana,SR0011,1,Soto Gabriela,K 9-11
+Derechos Humanos y Seguridad Ciudadana,SR0011,2,Artavia Emilio,K 13-15
+Derechos Humanos y Seguridad Ciudadana,SR0011,3,Soto Mónica,K 15-17
+Derechos Humanos y Seguridad Ciudadana,SR0011,4,Soto Gabriela,M 9-11
+Derechos Humanos y Seguridad Ciudadana,SR0011,5,Artavia Emilio,M 13-15
+Derechos Humanos y Seguridad Ciudadana,SR0011,6,Soto Mónica,M 15-17
+Derechos Humanos y Seguridad Ciudadana,SR0011,7,Vega Andrés,J 13-15
+Derechos Humanos y Seguridad Ciudadana,SR0011,8,Monge Ariana,M 17-19
+Derechos Humanos y Seguridad Ciudadana,SR0011,9,Monge Ariana,M 19-21
+Producción y Desarrollo,SR0022,1,Estrada Manuel,L 18-20
+Producción y Desarrollo,SR0022,2,Monge Rolando,K 11-13
+Producción y Desarrollo,SR0022,3,Carvaja Johanna,K 17-19
+Producción y Desarrollo,SR0022,4,Estrada Manuel,K 18-20
+Producción y Desarrollo,SR0022,5,Estrada Manuel,M 18-20
+Producción y Desarrollo,SR0022,6,Chaves David,J 17-19
+Producción y Desarrollo,SR0022,7,Estrada Manuel,J 18-20
+Producción y Desarrollo,SR0022,8,Chaves David,J 19-21
+Producción y Desarrollo,SR0022,9,Solano José Alberto,J 19-21
+Patrimonio Cultural,SR0033,1,López Lesterh,L 9-11
+Patrimonio Cultural,SR0033,2,López Lesterh,L 11-13
+Patrimonio Cultural,SR0033,3,Chaves David,L 17-19
+Patrimonio Cultural,SR0033,4,Chaves David,L 19-21
+Patrimonio Cultural,SR0033,5,Flores Laura,M 9-11
+Patrimonio Cultural,SR0033,6,Bejarano Siany,M 11-13
+Patrimonio Cultural,SR0033,7,Flores Laura,M 11-13
+Patrimonio Cultural,SR0033,8,Leitón Ivannia,J 13-15
+Patrimonio Cultural,SR0033,9,Leitón Ivannia,J 15-17
+Patrimonio Cultural,SR0033,10,López Lesterh,V 9-11
+Patrimonio Cultural,SR0033,11,López Lesterh,V 11-13
+Patrimonio Cultural,SR0033,12,Monge Ariana,V 17-19
+Patrimonio Cultural,SR0033,13,Monge Ariana,V 19-21
+Medio Ambiente,SR0044,1,Guzmán Jenyel,K 13-15
+Medio Ambiente,SR0044,2,Guzmán Jenyel,K 15-17
+Medio Ambiente,SR0044,3,Calvo Ronald,M 9-11
+Medio Ambiente,SR0044,4,De-León Dayron,M 9-11
+Medio Ambiente,SR0044,5,De-León Dayron,M 11-13
+Medio Ambiente,SR0044,6,Lugo Vernon,J 13-15
+Medio Ambiente,SR0044,7,Lugo Vernon,J 15-17
+Medio Ambiente,SR0044,8,Moya Josué,V 7-9
+Medio Ambiente,SR0044,9,Moya Josué,V 9-11
+Medio Ambiente,SR0044,10,González Ana Lucía,K 17-19
+Medio Ambiente,SR0044,11,González Ana Lucía,K 19-21
+Agroalimentarias,SR0077,1,Ávila Olger,M 17-19
+Agroalimentarias,SR0077,2,Blanco Jonathan,J 10-12
+Agroalimentarias,SR0077,3,Bermúdez Clyde,V 13-15
+Medio Ambiente,SR0044,1,Arce Marlen,L 13-15
+Medio Ambiente,SR0044,2,Marín Lilliam,L 15-17
+Medio Ambiente,SR0044,3,Jiménez Luis Gullermo,K 13-15
+Medio Ambiente,SR0044,4,Vargas Marvin,K 16-18
+Medio Ambiente,SR0044,5,Rivera Vanessa,K 17-19
+Medio Ambiente,SR0044,6,Rivera Vanessa,K 19-21
+Medio Ambiente,SR0044,7,Gutiérrez Víctor,M 8-10
+Medio Ambiente,SR0044,8,Rodríguez Paula,M 10-12
+Medio Ambiente,SR0044,9,Jiménez Luis Gullermo,J 13-15
+Medio Ambiente,SR0044,10,Jiménez Luis Gullermo,J 16-18
+Medio Ambiente,SR0044,11,Vega Christiam,J 18-20
+Educación y Sociedad,SR0055,1,Monge Mónica,L 8-10
+Educación y Sociedad,SR0055,2,Meneses Mónica,L 10-12
+Educación y Sociedad,SR0055,3,Zapata Andrea,K 16-18
+Educación y Sociedad,SR0055,4,Castillo Ana Gabriela,V 9-11
+Salud Comunitaria,SR0066,1,Gaitán Bernardo,K 9-11
+Salud Comunitaria,SR0066,2,Solano Pablo,K 9-11
+Salud Comunitaria,SR0066,3,Solano Pablo,K 11-12
+Salud Comunitaria,SR0066,4,Fernández Evelyn,M 7-9
+Salud Comunitaria,SR0066,5,Groh María José,M 9-11
+Salud Comunitaria,SR0066,6,Groh María José,M 11-13
+Salud Comunitaria,SR0066,7,Gaitán Bernardo,V 9-11
+Salud Comunitaria,SR0066,8,Groh María José,V 9-11
+Salud Comunitaria,SR0066,9,Groh María José,V 11-13
+Salud Comunitaria,SR0066,10,Víquez Ana Elena,V 7-9
+Curso Integrado de Humanidades I,EG0124,1,Arroyo Lucía;Hidalgo Yulianna;Sánchez Esteban,L 7-11;J 7-11
+Curso Integrado de Humanidades I,EG0124,2,Arroyo Lucía;Vega Hannia;Solano Flor,K 7-11;V 7-11
+Curso Integrado de Humanidades I,EG0124,3,Vindas Fabiola;González Hernán;Merienne Florence,L 13-17;J 13-17
+Curso Integrado de Humanidades I,EG0124,4,Bedoya Luis;González Hernán;Merienne Florence,L 13-17;J 13-17
+Curso Integrado de Humanidades I,EG0124,5,Morales Juan Pablo;Quirós María Fernanda;Moreno Daniela,K 13-17;V 13-17
+Curso Integrado de Humanidades I,EG0124,6,Morales Juan Pablo;Hidalgo Yulianna;Moreno Daniela,K 13-17;V 13-17
+Curso Integrado de Humanidades I,EG0124,7,Monge Karla;Müller Susanne;Solano Flor,L 17-21;J 17-21
+Curso Integrado de Humanidades I,EG0124,8,Monge Karla;Müller Susanne;Ruiz Yanina,L 17-21;J 17-21
+Curso Integrado de Humanidades II,EG0125,1,Rodríguez Leda;Mora Hernán;Rodríguez Pablo Augusto,L 7-11;J 7-11
+Curso Integrado de Humanidades II,EG0125,2,Cortés Carlos;Mora Hernán;González Álvaro,L 7-11;J 7-11
+Curso Integrado de Humanidades II,EG0125,3,Mora Ana Karen;Cañas Roberto;Mora Emmanuel,L 7-11;J 7-11
+Curso Integrado de Humanidades II,EG0125,4,Jiménez Arturo;Alfaro Juan Gabriel;Mora Emmanuel,L 7-11;J 7-11
+Curso Integrado de Humanidades II,EG0125,5,Perea Mónica;Vega Hannia;Madrigal Eduardo,L 7-11;J 7-11
+Curso Integrado de Humanidades II,EG0125,6,Martínez Diana;Quirós María Fernanda;Ibarra Ariana,L 7-11;J 7-11
+Curso Integrado de Humanidades II,EG0125,7,Chavarría Gabriela;Quirós María Fernanda;Sánchez Esteban,L 7-11;J 7-11
+Curso Integrado de Humanidades II,EG0125,8,González Irene;Vega Hannia;González Álvaro,L 7-11;J 7-11
+Curso Integrado de Humanidades II,EG0125,9,Perea Mónica;Cañas Roberto;Díaz Rónald,L 7-11;J 7-11
+Curso Integrado de Humanidades II,EG0125,10,Rojas Dalia;Alfaro Juan Gabriel;Díaz Rónald,L 7-11;J 7-11
+Curso Integrado de Humanidades II,EG0125,11,Castillo Ana Elena;Cambronero José Rodolfo;Menjívar Mauricio,L 7-11;J 7-11
+Curso Integrado de Humanidades II,EG0125,12,Castillo Ana Elena;Cambronero José Rodolfo;Jerez Verónica,L 7-11;J 7-11
+Curso Integrado de Humanidades II,EG0125,13,Sanabria Carolina;Piedra Jonathan;González Álvaro,K 7-11;V 7-11
+Curso Integrado de Humanidades II,EG0125,14,Chavarría Gabriela;Piedra Jonathan;González Álvaro,K 7-11;V 7-11
+Curso Integrado de Humanidades II,EG0125,15,Ruíz Rocío;Cañas Roberto;Sánchez Esteban,K 7-11;V 7-11
+Curso Integrado de Humanidades II,EG0125,16,Ruíz Rocío;Carrera Randall Alberto;Sánchez Esteban,K 7-11;V 7-11
+Curso Integrado de Humanidades II,EG0125,17,Perea Mónica;Aguilar Sergio;Madrigal Eduardo,K 7-11;V 7-11
+Curso Integrado de Humanidades II,EG0125,18,Monge Jorge Alberto;Castillo Bernardo;Morales Valeria,K 7-11;V 7-11
+Curso Integrado de Humanidades II,EG0125,19,Herrera Tatiana;Espinoza Jerry;Jara Antonio,K 7-11;V 7-11
+Curso Integrado de Humanidades II,EG0125,20,Marín Adriana;Aguilar Sergio;Jara Antonio,K 7-11;V 7-11
+Curso Integrado de Humanidades II,EG0125,21,Perea Mónica;Mora Hernán;Ulloa Mónica,K 7-11;V 7-11
+Curso Integrado de Humanidades II,EG0125,22,Mora José Pablo;Coto Sebastián Alonso;Ulloa Mónica,K 7-11;V 7-11
+Curso Integrado de Humanidades II,EG0125,23,Mora José Pablo;Carvajal Álvaro;Meza Jennifer Xiomara,K 7-11;V 7-11
+Curso Integrado de Humanidades II,EG0125,24,Monge Jorge Alberto;Carvajal Álvaro;Morales Valeria,K 7-11;V 7-11
+Curso Integrado de Humanidades II,EG0125,25,Chavarría Gabriela;Cambronero José Rodolfo;Astorga Leonardo,M 7-11;V 13-17
+Curso Integrado de Humanidades II,EG0125,26,Castillo Ana Elena;Cambronero José Rodolfo;Astorga Leonardo,M 7-11;V 13-17
+Curso Integrado de Humanidades II,EG0125,27,Hernández Rónald;Cañas Roberto;Ulloa Mónica,M 7-11;V 13-17
+Curso Integrado de Humanidades II,EG0125,28,Hernández Rónald;Cascante Luis Diego;Ulloa Mónica,M 7-11;V 13-17
+Curso Integrado de Humanidades II,EG0125,29,Masís Kimberly Nicole;Sánchez David;Angulo Sonia,M 7-11;V 13-17
+Curso Integrado de Humanidades II,EG0125,30,Masís Kimberly Nicole;Sánchez David;Agüero Javier,M 7-11;V 13-17
+Curso Integrado de Humanidades II,EG0125,31,Sanabria Carolina;Rincón Lucía del Carmen;Guzmán-Stein Miguel,L 13-17;J 13-17
+Curso Integrado de Humanidades II,EG0125,32,Calvo Marlen;Rincón Lucía del Carmen;Guzmán-Stein Miguel,L 13-17;J 13-17
+Curso Integrado de Humanidades II,EG0125,33,Campos Melvin;Espinosa Dina;Ibarra David Ignacio,L 13-17;J 13-17
+Curso Integrado de Humanidades II,EG0125,34,Campos Melvin;Molina Andrés;Ibarra David Ignacio,L 13-17;J 13-17
+Curso Integrado de Humanidades II,EG0125,35,Morales Juan Pablo;Espinoza Jerry;Marín Giselle,L 13-17;J 13-17
+Curso Integrado de Humanidades II,EG0125,36,Morales Juan Pablo;Vargas Ronulfo;Rodríguez Esteban,L 13-17;J 13-17
+Curso Integrado de Humanidades II,EG0125,37,Sanabria Carolina;Vargas Ronulfo;Morales Valeria,L 13-17;J 13-17
+Curso Integrado de Humanidades II,EG0125,38,Longan Shirley;Quesada Juan Pablo;Morales Valeria,L 13-17;J 13-17
+Curso Integrado de Humanidades II,EG0125,39,Arroyo Marco;Molina Andrés;Conejo Luis Antonio,L 13-17;J 13-17
+Curso Integrado de Humanidades II,EG0125,40,Ramírez Ángela;Ortiz Eduard;Conejo Luis Antonio,L 13-17;J 13-17
+Curso Integrado de Humanidades II,EG0125,41,Calderón Minor;Calvo Andrea;Marín Giselle,L 13-17;J 13-17
+Curso Integrado de Humanidades II,EG0125,42,Calderón Minor;Calvo Andrea;Rodríguez Esteban,L 13-17;J 13-17
+Curso Integrado de Humanidades II,EG0125,43,Poe Karen;Ortega Pablo;Barrientos Jorge,K 13-17;V 13-17
+Curso Integrado de Humanidades II,EG0125,44,Mata Mariela;Coto Sebastián Alonso;Barrientos Jorge,K 13-17;V 13-17
+Curso Integrado de Humanidades II,EG0125,45,Campos Melvin;Cascante Luis Diego;Solano Flor,K 13-17;V 13-17
+Curso Integrado de Humanidades II,EG0125,46,Campos Melvin;Navarro Carolina;Solano Flor,K 13-17;V 13-17
+Curso Integrado de Humanidades II,EG0125,47,Monge Bernal Francisco;Ortiz Eduard;Hidalgo Max,K 13-17;V 13-17
+Curso Integrado de Humanidades II,EG0125,48,Longan Shirley;Ortiz Eduard;Rodríguez Esteban,K 13-17;V 13-17
+Curso Integrado de Humanidades II,EG0125,49,Poe Karen;Espinoza Jerry;D'Alolio Ileana,K 13-17;V 13-17
+Curso Integrado de Humanidades II,EG0125,50,Arroyo Marco;Vega Hannia;D'Alolio Ileana,K 13-17;V 13-17
+Curso Integrado de Humanidades II,EG0125,51,Monge Bernal Francisco;Navarro Carolina;Blanco Roberto Antonio,K 13-17;V 13-17
+Curso Integrado de Humanidades II,EG0125,52,Longan Shirley;Solano Andrés;Blanco Roberto Antonio,K 13-17;V 13-17
+Curso Integrado de Humanidades II,EG0125,53,Camacho Raymi;Quesada Juan Pablo;Ruiz Yanina,K 13-17;V 13-17
+Curso Integrado de Humanidades II,EG0125,54,Camacho Raymi;Quesada Juan Pablo;Rodríguez Esteban,K 13-17;V 13-17
+Curso Integrado de Humanidades II,EG0125,55,Chacón David;Ortega Pablo;D'Alolio Ileana,L 17-21;J 17-21
+Curso Integrado de Humanidades II,EG0125,56,Longan Shirley;Ortega Pablo;D'Alolio Ileana,L 17-21;J 17-21
+Curso Integrado de Humanidades II,EG0125,57,Navarro Darsy;Fallas Fabrizio;Meza Jennifer Xiomara,L 17-21;J 17-21
+Curso Integrado de Humanidades II,EG0125,58,Navarro Darsy;Coto Sebastián Alonso;Meza Jennifer Xiomara,L 17-21;J 17-21
+Curso Integrado de Humanidades II,EG0125,59,Castillo Marvin;Quesada Juan Pablo;Gólcher Ericka,L 17-21;J 17-21
+Curso Integrado de Humanidades II,EG0125,60,Vindas Fabiola;Ortega Pablo;Méndez Rafael,K 17-21;V 17-21
+Estrategias de Lectura en Inglés I,LM1030,1,Rossina Coto,L 7-10;J 7-10
+Estrategias de Lectura en Inglés I,LM1030,2,Eugenia Soto,L 7-10;J 7-10
+Estrategias de Lectura en Inglés I,LM1030,3,Héctor Alvarado,L 13-16;J 13-16
+Estrategias de Lectura en Inglés I,LM1030,4,Rómulo Vega,L 19-22;J 19-22
+Estrategias de Lectura en Inglés I,LM1030,5,Netzi Valdelomar,K 7-10;V 7-10
+Estrategias de Lectura en Inglés I,LM1030,6,César Navas,K 13-16;V 13-16
+Estrategias de Lectura en Inglés I,LM1030,7,Carolina González,K 19-22;V 19-22
+Estrategias de Lectura en Inglés I,LM1030,8,Grettel Vargas,L 7-10;J 7-10
+Estrategias de Lectura en Inglés I,LM1030,9,Walter Araya,L 9-12;J 9-12
+Estrategias de Lectura en Inglés I,LM1030,11,Hazel Alfaro,L 13-16;J 13-16
+Estrategias de Lectura en Inglés I,LM1030,12,Jennifer Céspedes,L 13-16;J 13-16
+Estrategias de Lectura en Inglés I,LM1030,13,Adriana Murillo,L 19-22;M 19-22
+Estrategias de Lectura en Inglés I,LM1030,14,Carolina Garro,K 7-10;V 7-10
+Estrategias de Lectura en Inglés I,LM1030,15,Valentina Méndez,K 10-13;J 10-13
+Introducción a la Matemática para Computación,MA0291,1,Trejos Ana Lorena,L 10-12;J 9-12
+Introducción a la Matemática para Computación,MA0291,2,Trejos Ana Lorena,K 10-12;V 9-12
+Álgebra Lineal para Computación,MA0292,1,Núñez Félix,K 7-10;V 7-9
+Álgebra Lineal para Computación,MA0292,2,Rojas Víctor Adolfo,K 10-12;V 9-12
+Álgebra Lineal para Computación,MA0292,3,Rojas Víctor Adolfo,L 13-16;J 13-15
+Cálculo para Computación I,MA0293,1,Ávila Juan Félix,L 7-10;J 7-9
+Cálculo para Computación I,MA0293,2,Jiménez Douglas,L 13-16;J 13-15
+Cálculo para Computación I,MA0293,3,Jiménez Douglas,K 10-12;V 9-12
+Cálculo para Computación II,MA0294,1,Bustamante Ronald,L 10-12;J 9-12
+Cálculo para Computación II,MA0294,2,Bustamante Ronald,K 13-16;V 13-15
+Ecuaciones Diferenciales,MA1005,1,Sánchez Jesús,L 7-10;J 7-9
+Ecuaciones Diferenciales,MA1005,2,Montalto Carlos,L 10-12;J 9-12
+Ecuaciones Diferenciales,MA1005,3,Solano Moisés,L 10-12;J 9-12
+Ecuaciones Diferenciales,MA1005,4,Badilla Wágner,L 13-16;J 13-15
+Ecuaciones Diferenciales,MA1005,5,Loría Jennifer,L 13-16;J 13-15
+Ecuaciones Diferenciales,MA1005,6,Porras Greccio,L 16-19;J 17-19
+Ecuaciones Diferenciales,MA1005,7,Villalobos Mario,K 7-10;V 7-9
+Ecuaciones Diferenciales,MA1005,8,Salas Eduardo,K 10-12;V 9-12
+Ecuaciones Diferenciales,MA1005,9,Ulloa Roberto,K 10-12;V 9-12
+Ecuaciones Diferenciales,MA1005,10,Acosta Gerardo,K 13-16;V 13-15
+Ecuaciones Diferenciales,MA1005,11,Porras Greccio,K 13-16;V 13-15
+Ecuaciones Diferenciales,MA1005,12,De-León Mario,K 16-19;V 17-19
+Introducción al Análisis Numérico,MA1006,1,Salas Óscar,L 10-12;J 9-12
+Introducción al Análisis Numérico,MA1006,2,De-León Mario,K 10-12;V 9-12
