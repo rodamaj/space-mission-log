@@ -1,3 +1,4 @@
+from professor import Professor
 from time_slot import TimeSlot
 from course import Course
 from group import Group
@@ -44,7 +45,12 @@ def load_courses_from_csv(path: str) -> Dict[str, Course]:
             group = Group(
                 id=group_number,
                 course_code=code,
-                professors=professors,
+                professors=[
+                    Professor(
+                        last_name=p.split()[0], first_name=" ".join(p.split()[1:])
+                    )
+                    for p in professors
+                ],
                 slots=timeslots,
             )
             courses[code].groups.append(group)

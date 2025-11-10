@@ -31,12 +31,18 @@ class Schedule:
     def display(self) -> str:
         days_schedule = self.get_days_schedule()
 
+        print("Mejor horario encontrado:\n")
         # mostrar por día
         for day in days_schedule.keys():
-            print(f"\n{day.upper()}:")
+            print(f"{day.upper()}:")
             slots = sorted(days_schedule[day])
-            for start, end, code, gid in slots:
-                print(f"  {start:02d}:00 - {end:02d}:00  |  {code} (Grupo {gid})")
+            for start, end, code, gid, professors in slots:
+                time_range = f"{start:02d}:00 - {(end - 1):02d}:50"
+                assigned_group = f"{code} (Grupo {gid})"
+                professor_names = [professor.full_name() for professor in professors]
+                assigned_professors = f"Profesor{'' if len(professors) == 1 else 'es'}: {', '.join(professor_names)}"
+                print(f"  {time_range}  |  {assigned_group} - {assigned_professors}")
+        print()
 
     def get_schedule_stats(self):
         return {
@@ -51,7 +57,7 @@ class Schedule:
 
         print("Estadísticas:")
         print(f"  Días de clase: {stats['days']}")
-        print(f"  Huecos entre clases: {stats['gaps']}")
+        print(f"  Cajones entre clases: {stats['gaps']}")
         print(f"  Hora promedio de inicio: {round(stats['avg_start_time'])}:00")
 
     def get_days_schedule(self):
@@ -62,7 +68,13 @@ class Schedule:
                 if slot.day not in days_schedule:
                     days_schedule[slot.day] = []
                 days_schedule[slot.day].append(
-                    (slot.start_time, slot.end_time, group.course_code, group.id)
+                    (
+                        slot.start_time,
+                        slot.end_time,
+                        group.course_code,
+                        group.id,
+                        group.professors,
+                    )
                 )
 
         return {day: days_schedule[day] for day in day_order if day in days_schedule}
