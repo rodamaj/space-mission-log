@@ -1,10 +1,11 @@
 import schedule_validator as validator
 import schedule_metrics as metrics
 
-# pesos para el scoring (menor score = mejor horario)
-W_DAYS = 100.0
-W_GAPS = 50.0
-W_PREFERENCE = 20.0
+# pesos para el scoring en orden de importancia (menor score = mejor horario)
+W_LUNCH_BREAK = 20.0
+W_TIME_PREFERENCE = 15.0
+W_GAPS = 10.0
+W_DAYS = 5.0
 
 # targets para preferencias
 AM_TARGET = 9.0  # para quien prefiere mañanas
@@ -22,16 +23,17 @@ def calculate_preference_penalty(schedule, preference):
 
 
 def score_schedule(schedule, preference=None):
-    # obligatorio: almuerzo
-    if not validator.has_lunch_break(schedule):
-        return float("inf")
-
-    # calcular metricas
+    lunch_penalty = 0.0 if validator.has_lunch_break(schedule) else 1.0
     days = metrics.count_days(schedule)
     gaps = metrics.count_gaps(schedule)
     pref_penalty = calculate_preference_penalty(schedule, preference)
 
-    # formula del score
-    score = W_DAYS * days + W_GAPS * gaps + W_PREFERENCE * pref_penalty
+    # función objetivo: minimizar el score
+    score = (
+        W_LUNCH_BREAK * lunch_penalty
+        + W_TIME_PREFERENCE * pref_penalty
+        + W_GAPS * gaps
+        + W_DAYS * days
+    )
 
     return score
