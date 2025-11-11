@@ -39,7 +39,7 @@ class Schedule:
     def display(self) -> str:
         day_schedule_map = self.get_day_schedule_map()
 
-        # mostrar por día
+        # display grouped by day
         for day in day_schedule_map.keys():
             print(f"{day.upper()}:")
             slots = sorted(day_schedule_map[day])

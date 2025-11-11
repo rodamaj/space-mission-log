@@ -6,5 +6,5 @@ class RestartedMinimumCostScheduleGenerator(ScheduleGenerator):
 
     @override
     def generate_schedule(self, courses, preference):
-        # TODO: implementar el algoritmo de construcción por mínimo costo con reinicios
+        # TODO: implement the restarted minimum-cost constructive algorithm
         pass

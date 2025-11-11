@@ -19,11 +19,8 @@ class SimulatedAnnealingScheduleGenerator(ScheduleGenerator):
 
         for _ in range(COOLING_STAGES):
             for _ in range(ITERATIONS):
-                # generar vecino
+                # generate a neighbor schedule
                 neighbor_schedule = self._generate_neighbor(best_schedule, courses)
-
-                if neighbor_schedule == best_schedule:
-                    print("WHATTTTT")
 
                 if neighbor_schedule is None:
                     continue
@@ -32,11 +29,11 @@ class SimulatedAnnealingScheduleGenerator(ScheduleGenerator):
                 score_diff = best_score - neighbor_score
 
                 if score_diff >= 0:
-                    # mejor solución encontrada
+                    # best solution found so far
                     best_schedule = neighbor_schedule
                     best_score = neighbor_score
                 else:
-                    # aceptar con cierta probabilidad
+                    # accept with some probability
                     acceptance_probability = exp(score_diff / current_temperature)
                     if random.random() < acceptance_probability:
                         best_schedule = neighbor_schedule
@@ -47,19 +44,19 @@ class SimulatedAnnealingScheduleGenerator(ScheduleGenerator):
         return best_schedule
 
     def _generate_neighbor(self, schedule, courses):
-        neighbor = deepcopy(schedule)  # copiar el horario actual
+        neighbor = deepcopy(schedule)  # copy the current schedule
 
-        # seleccionar un curso aleatorio para modificar
+        # pick a random course to modify
         course_to_modify = random.choice(courses)
         if not course_to_modify.groups:
             return None
 
-        # eliminar el grupo actual del curso seleccionado
+        # remove the current group for the selected course
         current_group = schedule.get_group_for_course(course_to_modify.code)
         if current_group:
             neighbor.remove_group(current_group)
 
-        # seleccionar un nuevo grupo aleatorio para el curso
+        # select a new random group for the course
         new_group = random.choice(course_to_modify.groups)
         if current_group == new_group or not neighbor.add_group(new_group):
             return None

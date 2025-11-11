@@ -4,10 +4,10 @@ from time_slot import TimeSlot
 
 @dataclass
 class Group:
-    id: int  # 1, 2, etc.
-    course_code: str  # 'ci0110', 'ma1005', etc.
-    professors: list[str]  # lista de profesores
-    slots: list[TimeSlot]  # L-J, K-V, etc.
+    id: int  # e.g., 1, 2
+    course_code: str  # e.g., 'CI0110', 'MA1005'
+    professors: list[str]
+    slots: list[TimeSlot]  # e.g., sections like L-J or K-V
 
     def conflicts_with(self, other: "Group") -> bool:
         if self.course_code == other.course_code:

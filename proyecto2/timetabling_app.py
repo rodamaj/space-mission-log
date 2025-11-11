@@ -18,8 +18,8 @@ class TimetablingApp:
         route = os.path.join(os.path.dirname(__file__), "horarios.csv")
         all_courses = load_courses_from_csv(route)
 
-        # código de prueba (por facilidad)
-        # TODO: borrar al hacer la entrega
+        # sample setup for convenience
+        # TODO: remove before handing in the assignment
         pref = "pm"
         courses = []
         course_ids = [

@@ -8,7 +8,7 @@ from typing import Dict
 
 def parse_time_slot(text: str) -> TimeSlot:
     """
-    Recibe algo como: 'L 10-12' y devuelve un TimeSlot(day='L', start=10, end=12)
+    Receives something like: 'L 10-12' and returns TimeSlot(day='L', start=10, end=12)
     """
 
     text = text.strip()
@@ -29,7 +29,7 @@ def load_courses_from_csv(path: str) -> Dict[str, Course]:
             professors = row["Profesor"].strip().split(";")
             timeslots_raw = row["Horario"].strip()
 
-            # puede haber varios horarios separados por ;
+            # there can be multiple time slots separated by ;
             timeslots = []
             if timeslots_raw:
                 for part in timeslots_raw.split(";"):
@@ -37,11 +37,11 @@ def load_courses_from_csv(path: str) -> Dict[str, Course]:
                     if part:
                         timeslots.append(parse_time_slot(part))
 
-            # crea el curso si no existe
+            # create the course if it does not exist
             if code not in courses:
                 courses[code] = Course(name=course_name, code=code, groups=[])
 
-            # crea el grupo y lo mete en el curso
+            # create the group and add it to the course
             group = Group(
                 id=group_number,
                 course_code=code,

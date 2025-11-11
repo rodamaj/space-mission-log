@@ -12,7 +12,7 @@ def count_days(schedule):
 def count_gaps(schedule):
     days_slots = defaultdict(list)
 
-    # agrupar por dia
+    # group slots by day
     for group in schedule.groups:
         for slot in group.slots:
             days_slots[slot.day].append((slot.start_time, slot.end_time))
@@ -21,7 +21,7 @@ def count_gaps(schedule):
     for _, intervals in days_slots.items():
         intervals.sort()
 
-        # contar separaciones entre clases
+        # count gaps between consecutive classes
         for i in range(len(intervals) - 1):
             prev_end = intervals[i][1]
             next_start = intervals[i + 1][0]
@@ -36,7 +36,7 @@ def average_start_time(schedule):
     for day_schedule in schedule.get_day_schedule_map().values():
         start_times.append(
             sorted(day_schedule)[0][0]
-        )  # hora de inicio del primer slot del día
+        )  # start time of the first slot of the day
 
     if not start_times:
         return 12.0

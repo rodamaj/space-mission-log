@@ -9,7 +9,7 @@ class BruteForceScheduleGenerator(ScheduleGenerator):
 
     @override
     def generate_schedule(self, courses, time_preference):
-        # verificar que todos los cursos tengan grupos
+        # verify every course exposes at least one group
         for course in courses:
             if not course.groups:
                 return None
@@ -19,14 +19,14 @@ class BruteForceScheduleGenerator(ScheduleGenerator):
         best_schedule = None
         best_score = float("inf")
 
-        # fuerza bruta
+        # brute-force every possible combination
         for combination in product(
             *groups_per_course
-        ):  # todas las combinaciones de grupos
+        ):  # enumerate all group combinations
             schedule = Schedule()
             valid = True
 
-            # intentar armar el horario
+            # attempt to build a valid schedule
             for group in combination:
                 if not schedule.add_group(group):
                     valid = False
@@ -35,10 +35,10 @@ class BruteForceScheduleGenerator(ScheduleGenerator):
             if not valid:
                 continue
 
-            # evaluar este horario
+            # evaluate the current schedule
             score = scorer.score_schedule(schedule, time_preference)
 
-            # quedarse con el mejor
+            # keep the best scoring option
             if score < best_score:
                 best_score = score
                 best_schedule = schedule
