@@ -9,9 +9,18 @@ class Schedule:
     def __init__(self):
         self.__groups = []
 
+    def __eq__(self, other: object) -> bool:
+        return self.__groups == other.__groups if isinstance(other, Schedule) else False
+
     @property
     def groups(self):
         return self.__groups
+
+    def get_group_for_course(self, course_code: str) -> Group | None:
+        for group in self.__groups:
+            if group.course_code == course_code:
+                return group
+        return None
 
     def add_group(self, group: Group) -> bool:
         for existing_group in self.__groups:
@@ -30,7 +39,6 @@ class Schedule:
     def display(self) -> str:
         day_schedule_map = self.get_day_schedule_map()
 
-        print("Mejor horario encontrado:\n")
         # mostrar por día
         for day in day_schedule_map.keys():
             print(f"{day.upper()}:")

@@ -33,7 +33,7 @@ def count_gaps(schedule):
 
 def average_start_time(schedule):
     start_times = []
-    for day_schedule in schedule.get_days_schedule().values():
+    for day_schedule in schedule.get_day_schedule_map().values():
         start_times.append(
             sorted(day_schedule)[0][0]
         )  # hora de inicio del primer slot del día

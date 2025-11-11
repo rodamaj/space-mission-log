@@ -12,22 +12,21 @@ AM_TARGET = 9.0  # para quien prefiere mañanas
 PM_TARGET = 14.0  # para quien prefiere tardes
 
 
-def calculate_preference_penalty(schedule, preference):
-    if preference is None:
+def calculate_preference_penalty(schedule, time_preference):
+    if time_preference is None:
         return 0.0
 
     avg_start = metrics.average_start_time(schedule)
-    target = AM_TARGET if preference == "am" else PM_TARGET
+    target = AM_TARGET if time_preference == "am" else PM_TARGET
 
     return abs(avg_start - target)
 
 
-def score_schedule(schedule, preference=None):
+def score_schedule(schedule, time_preference=None):
     lunch_penalty = 0.0 if validator.has_lunch_break(schedule) else 1.0
     days = metrics.count_days(schedule)
     gaps = metrics.count_gaps(schedule)
-    pref_penalty = calculate_preference_penalty(schedule, preference)
-
+    pref_penalty = calculate_preference_penalty(schedule, time_preference)
     # función objetivo: minimizar el score
     score = (
         W_LUNCH_BREAK * lunch_penalty

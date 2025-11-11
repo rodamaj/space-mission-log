@@ -2,11 +2,13 @@ from itertools import product
 from schedule_generator import ScheduleGenerator
 from schedule import Schedule
 import schedule_scorer as scorer
+from typing import override
 
 
 class BruteForceScheduleGenerator(ScheduleGenerator):
 
-    def generate_schedule(self, courses, preference=None):
+    @override
+    def generate_schedule(self, courses, time_preference):
         # verificar que todos los cursos tengan grupos
         for course in courses:
             if not course.groups:
@@ -34,7 +36,7 @@ class BruteForceScheduleGenerator(ScheduleGenerator):
                 continue
 
             # evaluar este horario
-            score = scorer.score_schedule(schedule, preference)
+            score = scorer.score_schedule(schedule, time_preference)
 
             # quedarse con el mejor
             if score < best_score:
