@@ -1,7 +1,10 @@
+import os
 from brute_force_schedule_generator import (
     BruteForceScheduleGenerator as BruteForceGenerator,
 )
 from course_reader import load_courses_from_csv
+from random_schedule_generator import RandomScheduleGenerator
+from simulated_annealing_schedule_generator import SimulatedAnnealingScheduleGenerator
 from statistics_generator import display_statistics
 
 
@@ -12,11 +15,12 @@ class TimetablingApp:
         print("-" * 60)
 
         print("Cargando cursos...")
-        all_courses = load_courses_from_csv("horarios.csv")
+        route = os.path.join(os.path.dirname(__file__), "horarios.csv")
+        all_courses = load_courses_from_csv(route)
 
         # código de prueba (por facilidad)
         # TODO: borrar al hacer la entrega
-        pref = "am"
+        pref = "pm"
         courses = []
         course_ids = [
             "EG0125",
@@ -26,8 +30,8 @@ class TimetablingApp:
             "MA0293",
             "EG0124",
             "CI0113",
-            "CI0114",
-            "CI0130",
+            # "CI0114",
+            # "CI0130",
         ]
         for id in course_ids:
             if id not in all_courses.keys():
@@ -61,9 +65,22 @@ class TimetablingApp:
 
         print("\nBuscando el mejor horario...")
         best_schedule = BruteForceGenerator().generate_schedule(courses, pref)
+        random_schedule = RandomScheduleGenerator().generate_schedule(courses)
+        better_schedule = SimulatedAnnealingScheduleGenerator().generate_schedule(
+            courses, pref, random_schedule
+        )
 
-        if best_schedule is None:
+        if best_schedule is None or random_schedule is None or better_schedule is None:
             print("\nNo se encontró ningún horario válido.")
         else:
+            print("Mejor horario encontrado con fuerza bruta:\n")
             best_schedule.display()
-            display_statistics(best_schedule)
+            display_statistics(best_schedule, pref)
+
+            print("\nHorario generado con el método aleatorio:\n")
+            random_schedule.display()
+            display_statistics(random_schedule, pref)
+
+            print("\nMejor horario encontrado con recocido simulado:\n")
+            better_schedule.display()
+            display_statistics(better_schedule, pref)
