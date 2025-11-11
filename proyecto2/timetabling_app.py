@@ -2,6 +2,7 @@ from brute_force_schedule_generator import (
     BruteForceScheduleGenerator as BruteForceGenerator,
 )
 from course_reader import load_courses_from_csv
+from statistics_generator import display_statistics
 
 
 class TimetablingApp:
@@ -65,4 +66,4 @@ class TimetablingApp:
             print("\nNo se encontró ningún horario válido.")
         else:
             best_schedule.display()
-            best_schedule.display_statistics()
+            display_statistics(best_schedule)

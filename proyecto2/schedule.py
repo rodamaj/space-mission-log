@@ -1,8 +1,7 @@
 from group import Group
-import schedule_metrics as metrics
-import schedule_validator as validator
 
-day_order = ["L", "K", "M", "J", "V", "S", "D"]
+
+DAY_ORDER = ["L", "K", "M", "J", "V", "S", "D"]
 
 
 class Schedule:
@@ -29,13 +28,13 @@ class Schedule:
         return False
 
     def display(self) -> str:
-        days_schedule = self.get_days_schedule()
+        day_schedule_map = self.get_day_schedule_map()
 
         print("Mejor horario encontrado:\n")
         # mostrar por día
-        for day in days_schedule.keys():
+        for day in day_schedule_map.keys():
             print(f"{day.upper()}:")
-            slots = sorted(days_schedule[day])
+            slots = sorted(day_schedule_map[day])
             for start, end, code, gid, professors in slots:
                 time_range = f"{start:02d}:00 - {(end - 1):02d}:50"
                 assigned_group = f"{code} (Grupo {gid})"
@@ -44,30 +43,14 @@ class Schedule:
                 print(f"  {time_range}  |  {assigned_group} - {assigned_professors}")
         print()
 
-    def get_schedule_stats(self):
-        return {
-            "days": metrics.count_days(self),
-            "gaps": metrics.count_gaps(self),
-            "has_lunch": validator.has_lunch_break(self),
-            "avg_start_time": metrics.average_start_time(self),
-        }
-
-    def display_statistics(self):
-        stats = self.get_schedule_stats()
-
-        print("Estadísticas:")
-        print(f"  Días de clase: {stats['days']}")
-        print(f"  Cajones entre clases: {stats['gaps']}")
-        print(f"  Hora promedio de inicio: {round(stats['avg_start_time'])}:00")
-
-    def get_days_schedule(self):
-        days_schedule = {}
+    def get_day_schedule_map(self):
+        day_schedule_map = {}
 
         for group in self.__groups:
             for slot in group.slots:
-                if slot.day not in days_schedule:
-                    days_schedule[slot.day] = []
-                days_schedule[slot.day].append(
+                if slot.day not in day_schedule_map:
+                    day_schedule_map[slot.day] = []
+                day_schedule_map[slot.day].append(
                     (
                         slot.start_time,
                         slot.end_time,
@@ -77,4 +60,6 @@ class Schedule:
                     )
                 )
 
-        return {day: days_schedule[day] for day in day_order if day in days_schedule}
+        return {
+            day: day_schedule_map[day] for day in DAY_ORDER if day in day_schedule_map
+        }
