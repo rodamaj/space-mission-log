@@ -73,32 +73,31 @@ class TimetablingApp:
                 print(f"Curso agregado: {all_courses[course].name}")
             else:
                 print("Lo sentimos, el curso no está registrado.")
+        while True:
+            generator = input("Seleccione el generador de horarios (brute/random/herustic/sa): ").strip().lower()
+            if generator in ["brute", "random", "herustic", "sa"]:
+                break
+            print("Por favor ingresa 'brute', 'random', 'herustic' o 'sa'.")
+        if generator == "brute":
+            print("\nBuscando el mejor horario...")
+            best_schedule = BruteForceGenerator().generate_schedule(courses, pref, scoring_prefs)
+        elif generator == "random":
+            print("\nGenerando un horario aleatorio...")
+            best_schedule = RandomScheduleGenerator().generate_schedule(courses, pref, scoring_prefs)
+        elif generator == "herustic":
+            print("\nGenerando un horario heurístico...")
+            best_schedule = HerusticScheduleGenerator().generate_schedule(courses, pref, scoring_prefs)
+        else:  # simulated annealing
+            print("\nGenerando un horario con recocido simulado...")
+            # Primero generamos un horario inicial heruístico
+            initial_schedule = HerusticScheduleGenerator().generate_schedule(courses, pref, scoring_prefs)
+            best_schedule = SimulatedAnnealingScheduleGenerator().generate_schedule(
+                courses, pref, initial_schedule, scoring_prefs
+            )
+        if best_schedule is None:
+            print("No se pudo generar un horario con los cursos seleccionados y las restricciones dadas.")
+            return
+        print("\nHorario generado:\n")
+        best_schedule.display()
+        display_statistics(best_schedule, pref)
 
-        print("\nBuscando el mejor horario...")
-        #best_schedule = BruteForceGenerator().generate_schedule(courses, pref, scoring_prefs)
-        random_schedule = RandomScheduleGenerator().generate_schedule(courses)
-        preferable_schedule = HerusticScheduleGenerator().generate_schedule(
-            courses, pref, scoring_prefs
-        )
-        better_schedule = SimulatedAnnealingScheduleGenerator().generate_schedule(
-            courses, pref, preferable_schedule, scoring_prefs
-        )
-
-        if random_schedule is None or better_schedule is None or preferable_schedule is None:
-            print("\nNo se encontró ningún horario válido.")
-        else:
-            #print("Mejor horario encontrado con fuerza bruta:\n")
-            #best_schedule.display()
-            #display_statistics(best_schedule, pref)
-
-            print("\nHorario generado con el método aleatorio:\n")
-            random_schedule.display()
-            display_statistics(random_schedule, pref)
-
-            print("\nHorario generado con el método heurístico:\n")
-            preferable_schedule.display()
-            display_statistics(preferable_schedule, pref)
-
-            print("\nMejor horario encontrado con recocido simulado:\n")
-            better_schedule.display()
-            display_statistics(better_schedule, pref)
