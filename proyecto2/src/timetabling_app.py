@@ -20,7 +20,6 @@ class TimetablingApp:
         route = os.path.join(os.path.dirname(__file__), "../horarios.csv")
         all_courses = load_courses_from_csv(route)
 
-        # Preferencia de horario (am/pm)
         while True:
             pref = input("Indique su preferencia de horario (am/pm) o n si no tiene preferencias: ").strip().lower()
             if pref in ["am", "pm", "n"]:
@@ -30,10 +29,8 @@ class TimetablingApp:
         if pref == "n":
             pref = None
         
-        # Crear objeto de preferencias
         scoring_prefs = ScoringPreferences()
         
-        # Preferencia por almuerzo
         while True:
             resp = input("¿Desea tener una hora de almuerzo? (s/n): ").strip().lower()
             if resp in ["s", "n"]:
@@ -41,7 +38,6 @@ class TimetablingApp:
                 break
             print("Por favor ingresa 's' o 'n'.")
         
-        # Preferencia por minimizar cajones (gaps)
         while True:
             resp = input("¿Desea minimizar el número de cajones (gaps)? (s/n): ").strip().lower()
             if resp in ["s", "n"]:
@@ -49,7 +45,6 @@ class TimetablingApp:
                 break
             print("Por favor ingresa 's' o 'n'.")
         
-        # Preferencia por minimizar días
         while True:
             resp = input("¿Desea minimizar el número de días de clases? (s/n): ").strip().lower()
             if resp in ["s", "n"]:
@@ -87,9 +82,8 @@ class TimetablingApp:
         elif generator == "herustic":
             print("\nGenerando un horario heurístico...")
             best_schedule = HerusticScheduleGenerator().generate_schedule(courses, pref, scoring_prefs)
-        else:  # simulated annealing
+        else:
             print("\nGenerando un horario con recocido simulado...")
-            # Primero generamos un horario inicial heruístico
             initial_schedule = HerusticScheduleGenerator().generate_schedule(courses, pref, scoring_prefs)
             best_schedule = SimulatedAnnealingScheduleGenerator().generate_schedule(
                 courses, pref, initial_schedule, scoring_prefs

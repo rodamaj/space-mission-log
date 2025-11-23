@@ -34,13 +34,13 @@ def score_schedule(schedule, time_preference=None, prefs=None):
     if prefs is None:
         prefs = ScoringPreferences()
     
-    # Calcular componentes
+    # Calculate metrics
     lunch_penalty = 0.0 if validator.has_lunch_break(schedule) else 1.0
     days = metrics.count_days(schedule)
     gaps = metrics.count_gaps(schedule)
     pref_penalty = calculate_preference_penalty(schedule, time_preference)
     
-    # Aplicar penalizaciones solo si están habilitadas
+    # Calculate puntuation
     score = 0.0
     
     if prefs.enable_lunch_break:
