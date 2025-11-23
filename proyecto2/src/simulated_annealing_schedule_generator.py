@@ -12,9 +12,9 @@ ITERATIONS = 100
 
 class SimulatedAnnealingScheduleGenerator(ScheduleGenerator):
 
-    def generate_schedule(self, courses, time_preference, initial_schedule):
+    def generate_schedule(self, courses, time_preference, initial_schedule, scoring_prefs=None):
         best_schedule = initial_schedule
-        best_score = score_schedule(initial_schedule, time_preference)
+        best_score = score_schedule(initial_schedule, time_preference, scoring_prefs)
         current_temperature = INITIAL_TEMPERATURE
 
         for _ in range(COOLING_STAGES):
@@ -25,7 +25,7 @@ class SimulatedAnnealingScheduleGenerator(ScheduleGenerator):
                 if neighbor_schedule is None:
                     continue
 
-                neighbor_score = score_schedule(neighbor_schedule, time_preference)
+                neighbor_score = score_schedule(neighbor_schedule, time_preference, scoring_prefs)
                 score_diff = best_score - neighbor_score
 
                 if score_diff >= 0:

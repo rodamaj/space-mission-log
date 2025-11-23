@@ -12,6 +12,14 @@ AM_TARGET = 9.0  # for people who prefer mornings
 PM_TARGET = 14.0  # for people who prefer afternoons
 
 
+class ScoringPreferences:
+    def __init__(self):
+        self.enable_lunch_break = True
+        self.enable_time_preference = True
+        self.enable_gaps = True
+        self.enable_days = True
+
+
 def calculate_preference_penalty(schedule, time_preference):
     if time_preference is None:
         return 0.0
@@ -22,17 +30,29 @@ def calculate_preference_penalty(schedule, time_preference):
     return abs(avg_start - target)
 
 
-def score_schedule(schedule, time_preference=None):
+def score_schedule(schedule, time_preference=None, prefs=None):
+    if prefs is None:
+        prefs = ScoringPreferences()
+    
+    # Calcular componentes
     lunch_penalty = 0.0 if validator.has_lunch_break(schedule) else 1.0
     days = metrics.count_days(schedule)
     gaps = metrics.count_gaps(schedule)
     pref_penalty = calculate_preference_penalty(schedule, time_preference)
-    # objective function: minimize the resulting score
-    score = (
-        W_LUNCH_BREAK * lunch_penalty
-        + W_TIME_PREFERENCE * pref_penalty
-        + W_GAPS * gaps
-        + W_DAYS * days
-    )
-
+    
+    # Aplicar penalizaciones solo si están habilitadas
+    score = 0.0
+    
+    if prefs.enable_lunch_break:
+        score += W_LUNCH_BREAK * lunch_penalty
+    
+    if prefs.enable_time_preference:
+        score += W_TIME_PREFERENCE * pref_penalty
+    
+    if prefs.enable_gaps:
+        score += W_GAPS * gaps
+    
+    if prefs.enable_days:
+        score += W_DAYS * days
+    
     return score

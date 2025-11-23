@@ -9,7 +9,7 @@ ITERATIONS = 20
 
 class HerusticScheduleGenerator(ScheduleGenerator):
 
-    def generate_schedule(self, courses, time_preference=None):
+    def generate_schedule(self, courses, time_preference=None, scoring_prefs=None):
         best_schedule = None
         best_score = float('inf')
         restart = 0
@@ -21,7 +21,7 @@ class HerusticScheduleGenerator(ScheduleGenerator):
             schedule = Schedule()
             while i < len(courses_sorted):
                 course = courses_sorted[i]
-                best_group, delta = self.best_group_by_marginal_score(schedule, course, time_preference)
+                best_group, delta = self.best_group_by_marginal_score(schedule, course, time_preference, scoring_prefs)
                 if best_group is not None:
                     schedule.add_group(best_group)
                     i += 1                    
@@ -42,7 +42,7 @@ class HerusticScheduleGenerator(ScheduleGenerator):
             if not complete:
                 continue
 
-            current_score = score.score_schedule(schedule, time_preference)
+            current_score = score.score_schedule(schedule, time_preference, scoring_prefs)
             if current_score < best_score:
                 best_score = current_score
                 best_schedule = deepcopy(schedule)
@@ -57,8 +57,8 @@ class HerusticScheduleGenerator(ScheduleGenerator):
         rigidity = course_duration / groups_count
         return rigidity
     
-    def best_group_by_marginal_score(self, schedule, course, time_preference=None):
-        baseline = score.score_schedule(schedule, time_preference)
+    def best_group_by_marginal_score(self, schedule, course, time_preference=None, scoring_prefs=None):
+        baseline = score.score_schedule(schedule, time_preference, scoring_prefs)
         best_group = None
         best_delta = math.inf
 

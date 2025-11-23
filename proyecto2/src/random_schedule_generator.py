@@ -25,6 +25,4 @@ class RandomScheduleGenerator(ScheduleGenerator):
                 continue
 
             schedules.append(schedule)
-
-        print(f"Se encontraron {len(schedules)} horarios válidos.")
         return random.choice(schedules) if schedules else None
