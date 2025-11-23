@@ -5,7 +5,7 @@ import random
 from copy import deepcopy
 import math
 
-ITERATIONS = 1000
+ITERATIONS = 20
 
 class HerusticScheduleGenerator(ScheduleGenerator):
 
@@ -27,19 +27,21 @@ class HerusticScheduleGenerator(ScheduleGenerator):
                     i += 1                    
                     restart = 0
                 else:
-                    print("Backtrack on course:", course.code)
                     max_backtraks += 1
                     if restart == 1 or max_backtraks > 6:
                         break
                     if schedule.groups:
                         last = schedule.groups[-1]
                         schedule.remove_group(last)
-
+                    
                     prev = courses_sorted.pop(i - 1)
                     courses_sorted.insert(i, prev)
-
                     i -= 1
                     restart = 1
+            complete = all(schedule.get_group_for_course(c.code) is not None for c in courses)
+            if not complete:
+                continue
+
             current_score = score.score_schedule(schedule, time_preference)
             if current_score < best_score:
                 best_score = current_score
