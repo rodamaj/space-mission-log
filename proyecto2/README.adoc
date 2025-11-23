@@ -1,0 +1,65 @@
+= Proyecto 2, Entregable 1 App para generar horarios 
+:toc:
+:toc-title: Contenido
+:numbered:
+
+== Descripción del proyecto
+
+Este proyecto presenta cuatro formas para enfretar el probelma de que un estudiante elgienndo cursos pueda generar un horario que cumpla con ciertas restricciones. Incluye:
+
+* **Aplicación**: Programa en Python que genera horarios basados en cursos seleccionados por el usuario.
+* **Generadores de horarios**: Implementaciones de diferentes algoritmos para generar horarios.
+* **horarios**: Base de datos de los cursos disponibles para la generación de horarios.
+
+== Compilación y ejecución
+
+=== Requisitos del sistema
+
+* **Python 3.7+**
+* **Make** (opcional, para automatización)
+* **Sistema Operativo**: Linux, macOS, Windows
+* **Opcional**: Instale la extensión AsciiDoc para ver este archivo correctamente
+
+=== Método 1: Usando makefile (recomendado)
+
+```bash
+# Ejecutar la aplicación
+make run
+
+# Limpiar archivos temporales
+make clean
+
+# Ver ayuda
+make help
+```
+
+=== Método 2: Ejecución directa
+
+```bash
+# Desde la carpeta src del proyecto
+cd entregable5/src
+
+# Ejecutar con Python
+python3 main.py
+
+# O en sistemas con python como alias
+python main.py
+```
+
+== Uso de la aplicación
+
+1. **Iniciar aplicación**: Usar cualquiera de los métodos de ejecución.
+2. **Procesamiento automático**: La aplicación va a pedir un archivo que sirva como bitácora para analizarlo.
+3. **Ver resultados**: Se desplega la información de las misiones procesadas en una interfaz gráfica.
+4. **Errores**: Si hay errores en el archivo, se muestra en una ventana emergente.
+
+
+== Créditos
+
+Créditos a:
+
+- Josué Amador, B80435
+- Isaías Alfaro, C20261
+- Anthony Sánchez, C37331
+
+por la realización de este proyecto. Agradecimiento a la profesora Maureen Murillo por la orientación brindada.

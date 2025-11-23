@@ -16,7 +16,7 @@ class TimetablingApp:
         print("-" * 60)
 
         print("Cargando cursos...")
-        route = os.path.join(os.path.dirname(__file__), "horarios.csv")
+        route = os.path.join(os.path.dirname(__file__), "../horarios.csv")
         all_courses = load_courses_from_csv(route)
 
         # sample setup for convenience
