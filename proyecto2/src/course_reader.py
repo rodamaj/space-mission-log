@@ -45,6 +45,7 @@ def load_courses_from_csv(path: str) -> Dict[str, Course]:
             group = Group(
                 id=group_number,
                 course_code=code,
+                course_name=course_name,
                 professors=[
                     Professor(
                         last_name=p.split()[0], first_name=" ".join(p.split()[1:])

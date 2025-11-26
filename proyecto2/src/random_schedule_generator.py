@@ -9,6 +9,9 @@ class RandomScheduleGenerator(ScheduleGenerator):
 
     @override
     def generate_schedule(self, courses):
+        if not courses:
+            return None
+
         schedules = []
         groups_per_course = [course.groups for course in courses]
 

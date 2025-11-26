@@ -43,9 +43,9 @@ class Schedule:
         for day in day_schedule_map.keys():
             print(f"{day.upper()}:")
             slots = sorted(day_schedule_map[day])
-            for start, end, code, gid, professors in slots:
+            for start, end, code, name, gid, professors in slots:
                 time_range = f"{start:02d}:00 - {(end - 1):02d}:50"
-                assigned_group = f"{code} (Grupo {gid})"
+                assigned_group = f"{code} {name} (Grupo {gid})"
                 professor_names = [professor.full_name() for professor in professors]
                 assigned_professors = f"Profesor{'' if len(professors) == 1 else 'es'}: {', '.join(professor_names)}"
                 print(f"  {time_range}  |  {assigned_group} - {assigned_professors}")
@@ -63,6 +63,7 @@ class Schedule:
                         slot.start_time,
                         slot.end_time,
                         group.course_code,
+                        group.course_name,
                         group.id,
                         group.professors,
                     )

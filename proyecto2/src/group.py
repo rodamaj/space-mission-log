@@ -6,6 +6,7 @@ from time_slot import TimeSlot
 class Group:
     id: int  # e.g., 1, 2
     course_code: str  # e.g., 'CI0110', 'MA1005'
+    course_name: str  # e.g., 'Introducción a la Computación'
     professors: list[str]
     slots: list[TimeSlot]  # e.g., sections like L-J or K-V
 

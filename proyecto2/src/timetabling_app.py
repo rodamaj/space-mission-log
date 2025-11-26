@@ -1,9 +1,7 @@
 import os
-from brute_force_schedule_generator import (
-    BruteForceScheduleGenerator as BruteForceGenerator,
-)
+from brute_force_schedule_generator import BruteForceScheduleGenerator
 from course_reader import load_courses_from_csv
-from herustic_schedule_generator import HerusticScheduleGenerator
+from heuristic_schedule_generator import HeuristicScheduleGenerator
 from random_schedule_generator import RandomScheduleGenerator
 from simulated_annealing_schedule_generator import SimulatedAnnealingScheduleGenerator
 from statistics_generator import display_statistics
@@ -21,42 +19,56 @@ class TimetablingApp:
         all_courses = load_courses_from_csv(route)
 
         while True:
-            pref = input("Indique su preferencia de horario (am/pm) o n si no tiene preferencias: ").strip().lower()
+            pref = (
+                input(
+                    "Indique su preferencia de horario (am/pm) o n si no tiene preferencias: "
+                )
+                .strip()
+                .lower()
+            )
             if pref in ["am", "pm", "n"]:
                 break
             print("Por favor ingresa 'am', 'pm' o 'n'.")
-        
+
         if pref == "n":
             pref = None
-        
+
         scoring_prefs = ScoringPreferences()
-        
+
         while True:
             resp = input("¿Desea tener una hora de almuerzo? (s/n): ").strip().lower()
             if resp in ["s", "n"]:
-                scoring_prefs.enable_lunch_break = (resp == "s")
+                scoring_prefs.enable_lunch_break = resp == "s"
                 break
             print("Por favor ingresa 's' o 'n'.")
-        
+
         while True:
-            resp = input("¿Desea minimizar el número de cajones (gaps)? (s/n): ").strip().lower()
+            resp = (
+                input("¿Desea minimizar el número de cajones (gaps)? (s/n): ")
+                .strip()
+                .lower()
+            )
             if resp in ["s", "n"]:
-                scoring_prefs.enable_gaps = (resp == "s")
+                scoring_prefs.enable_gaps = resp == "s"
                 break
             print("Por favor ingresa 's' o 'n'.")
-        
+
         while True:
-            resp = input("¿Desea minimizar el número de días de clases? (s/n): ").strip().lower()
+            resp = (
+                input("¿Desea minimizar el número de días de clases? (s/n): ")
+                .strip()
+                .lower()
+            )
             if resp in ["s", "n"]:
-                scoring_prefs.enable_days = (resp == "s")
+                scoring_prefs.enable_days = resp == "s"
                 break
             print("Por favor ingresa 's' o 'n'.")
 
         courses = []
         while True:
             course = (
-            input(
-                "Ingrese el código de un curso a agregar (sin guion) o 'done' sin comillas para terminar: "
+                input(
+                    "Ingrese el código de un curso a agregar (sin guion) o 'done' sin comillas para terminar: "
                 )
                 .strip()
                 .upper()
@@ -69,29 +81,44 @@ class TimetablingApp:
             else:
                 print("Lo sentimos, el curso no está registrado.")
         while True:
-            generator = input("Seleccione el generador de horarios (brute/random/herustic/sa): ").strip().lower()
-            if generator in ["brute", "random", "herustic", "sa"]:
+            generator = (
+                input(
+                    "Seleccione el generador de horarios (brute/random/heuristic/sa): "
+                )
+                .strip()
+                .lower()
+            )
+            if generator in ["brute", "random", "heuristic", "sa"]:
                 break
-            print("Por favor ingresa 'brute', 'random', 'herustic' o 'sa'.")
+            print("Por favor ingresa 'brute', 'random', 'heuristic' o 'sa'.")
         if generator == "brute":
             print("\nBuscando el mejor horario...")
-            best_schedule = BruteForceGenerator().generate_schedule(courses, pref, scoring_prefs)
+            best_schedule = BruteForceScheduleGenerator().generate_schedule(
+                courses, pref, scoring_prefs
+            )
         elif generator == "random":
             print("\nGenerando un horario aleatorio...")
-            best_schedule = RandomScheduleGenerator().generate_schedule(courses, pref, scoring_prefs)
-        elif generator == "herustic":
+            best_schedule = RandomScheduleGenerator().generate_schedule(
+                courses, pref, scoring_prefs
+            )
+        elif generator == "heuristic":
             print("\nGenerando un horario heurístico...")
-            best_schedule = HerusticScheduleGenerator().generate_schedule(courses, pref, scoring_prefs)
+            best_schedule = HeuristicScheduleGenerator().generate_schedule(
+                courses, pref, scoring_prefs
+            )
         else:
             print("\nGenerando un horario con recocido simulado...")
-            initial_schedule = HerusticScheduleGenerator().generate_schedule(courses, pref, scoring_prefs)
+            initial_schedule = HeuristicScheduleGenerator().generate_schedule(
+                courses, pref, scoring_prefs
+            )
             best_schedule = SimulatedAnnealingScheduleGenerator().generate_schedule(
                 courses, pref, initial_schedule, scoring_prefs
             )
         if best_schedule is None:
-            print("No se pudo generar un horario con los cursos seleccionados y las restricciones dadas.")
+            print(
+                "No se pudo generar un horario con los cursos seleccionados y las restricciones dadas."
+            )
             return
         print("\nHorario generado:\n")
         best_schedule.display()
         display_statistics(best_schedule, pref)
-

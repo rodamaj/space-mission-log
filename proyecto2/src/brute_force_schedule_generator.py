@@ -9,6 +9,9 @@ class BruteForceScheduleGenerator(ScheduleGenerator):
 
     @override
     def generate_schedule(self, courses, time_preference, scoring_prefs):
+        if not courses:
+            return None
+
         # verify every course exposes at least one group
         for course in courses:
             if not course.groups:
