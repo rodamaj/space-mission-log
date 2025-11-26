@@ -6,8 +6,8 @@ from copy import deepcopy
 
 COOLING_RATE = 0.95
 COOLING_STAGES = 100
-INITIAL_TEMPERATURE = 1000
-ITERATIONS = 100
+INITIAL_TEMPERATURE = 100
+ITERATIONS = 300
 
 
 class SimulatedAnnealingScheduleGenerator(ScheduleGenerator):

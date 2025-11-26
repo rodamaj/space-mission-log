@@ -37,7 +37,7 @@ make help
 
 ```bash
 # Desde la carpeta src del proyecto
-cd entregable5/src
+cd proyecto2/src
 
 # Ejecutar con Python
 python3 main.py
@@ -49,9 +49,9 @@ python main.py
 == Uso de la aplicación
 
 1. **Iniciar aplicación**: Usar cualquiera de los métodos de ejecución.
-2. **Procesamiento automático**: La aplicación va a pedir un archivo que sirva como bitácora para analizarlo.
-3. **Ver resultados**: Se desplega la información de las misiones procesadas en una interfaz gráfica.
-4. **Errores**: Si hay errores en el archivo, se muestra en una ventana emergente.
+2. **Procesamiento automático**: La aplicaci'on va a pedir los parametros y cursos al usauario.
+3. **Ver resultados**: Los horarios generados se muestran en la consola.
+4. **Errores**: Si no se pueden generar horarios, se mostrará un mensaje de error.
 
 
 == Créditos

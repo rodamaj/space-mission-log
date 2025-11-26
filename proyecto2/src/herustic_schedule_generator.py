@@ -5,7 +5,7 @@ import random
 from copy import deepcopy
 import math
 
-ITERATIONS = 20
+ITERATIONS = 10
 
 class HerusticScheduleGenerator(ScheduleGenerator):
 
