@@ -17,6 +17,7 @@ class TimetablingApp:
         print("Cargando cursos...")
         route = os.path.join(os.path.dirname(__file__), "../horarios.csv")
         all_courses = load_courses_from_csv(route)
+        scoring_prefs = ScoringPreferences()
 
         while True:
             pref = (
@@ -30,10 +31,7 @@ class TimetablingApp:
                 break
             print("Por favor ingresa 'am', 'pm' o 'n'.")
 
-        if pref == "n":
-            pref = None
-
-        scoring_prefs = ScoringPreferences()
+        scoring_prefs.time_preference = None if pref == "n" else pref
 
         while True:
             resp = input("¿Desea tener una hora de almuerzo? (s/n): ").strip().lower()
@@ -94,25 +92,23 @@ class TimetablingApp:
         if generator == "brute":
             print("\nBuscando el mejor horario...")
             best_schedule = BruteForceScheduleGenerator().generate_schedule(
-                courses, pref, scoring_prefs
+                courses, scoring_prefs
             )
         elif generator == "random":
             print("\nGenerando un horario aleatorio...")
-            best_schedule = RandomScheduleGenerator().generate_schedule(
-                courses, pref, scoring_prefs
-            )
+            best_schedule = RandomScheduleGenerator().generate_schedule(courses)
         elif generator == "heuristic":
             print("\nGenerando un horario heurístico...")
             best_schedule = HeuristicScheduleGenerator().generate_schedule(
-                courses, pref, scoring_prefs
+                courses, scoring_prefs
             )
         else:
             print("\nGenerando un horario con recocido simulado...")
             initial_schedule = HeuristicScheduleGenerator().generate_schedule(
-                courses, pref, scoring_prefs
+                courses, scoring_prefs
             )
             best_schedule = SimulatedAnnealingScheduleGenerator().generate_schedule(
-                courses, pref, initial_schedule, scoring_prefs
+                courses, initial_schedule, scoring_prefs
             )
         if best_schedule is None:
             print(
@@ -121,4 +117,4 @@ class TimetablingApp:
             return
         print("\nHorario generado:\n")
         best_schedule.display()
-        display_statistics(best_schedule, pref)
+        display_statistics(best_schedule, scoring_prefs)

@@ -10,7 +10,7 @@ ITERATIONS = 10
 
 class HeuristicScheduleGenerator(ScheduleGenerator):
 
-    def generate_schedule(self, courses, time_preference=None, scoring_prefs=None):
+    def generate_schedule(self, courses, scoring_prefs=None):
         if not courses:
             return None
 
@@ -28,7 +28,7 @@ class HeuristicScheduleGenerator(ScheduleGenerator):
             while i < len(courses_sorted):
                 course = courses_sorted[i]
                 best_group, _ = self.best_group_by_marginal_score(
-                    schedule, course, time_preference, scoring_prefs
+                    schedule, course, scoring_prefs
                 )
                 if best_group is not None:
                     schedule.add_group(best_group)
@@ -52,9 +52,7 @@ class HeuristicScheduleGenerator(ScheduleGenerator):
             if not complete:
                 continue
 
-            current_score = score.score_schedule(
-                schedule, time_preference, scoring_prefs
-            )
+            current_score = score.score_schedule(schedule, scoring_prefs)
             if current_score < best_score:
                 best_score = current_score
                 best_schedule = deepcopy(schedule)
@@ -67,10 +65,8 @@ class HeuristicScheduleGenerator(ScheduleGenerator):
         rigidity = course_duration / groups_count
         return rigidity
 
-    def best_group_by_marginal_score(
-        self, schedule, course, time_preference=None, scoring_prefs=None
-    ):
-        baseline = score.score_schedule(schedule, time_preference, scoring_prefs)
+    def best_group_by_marginal_score(self, schedule, course, scoring_prefs=None):
+        baseline = score.score_schedule(schedule, scoring_prefs)
         best_group = None
         best_delta = math.inf
 
@@ -81,7 +77,7 @@ class HeuristicScheduleGenerator(ScheduleGenerator):
         for group in course.groups:
             if not schedule.add_group(group):
                 continue
-            new_score = score.score_schedule(schedule, time_preference)
+            new_score = score.score_schedule(schedule, scoring_prefs)
             delta = new_score - baseline
 
             if delta < best_delta:

@@ -8,7 +8,7 @@ from typing import override
 class BruteForceScheduleGenerator(ScheduleGenerator):
 
     @override
-    def generate_schedule(self, courses, time_preference, scoring_prefs):
+    def generate_schedule(self, courses, scoring_prefs):
         if not courses:
             return None
 
@@ -39,7 +39,7 @@ class BruteForceScheduleGenerator(ScheduleGenerator):
                 continue
 
             # evaluate the current schedule
-            score = scorer.score_schedule(schedule, time_preference, scoring_prefs)
+            score = scorer.score_schedule(schedule, scoring_prefs)
 
             # keep the best scoring option
             if score < best_score:
