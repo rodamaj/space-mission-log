@@ -17,3 +17,6 @@ venv/
 # auto-generated ply files
 parsetab.py
 parser.out
+
+# custom output files
+output.txt
