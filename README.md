@@ -54,42 +54,104 @@ Two sample mission logs are included:
 │   ├── bitacora_misiones_10000.txt
 │   ├── bitacora_misiones_5_error.txt
 │   └── main.py                       # Application entry point
+├── venv/                              # Generated local Python environment (ignored)
 ├── Makefile
+├── requirements.txt
 └── README.md
 ```
 
 ## Requirements
 
-- Python 3.7 or later
+- Python 3.10 or later
 - Tkinter
-- [PLY](https://www.dabeaz.com/ply/)
-- Matplotlib
-- NumPy
 - Make (optional)
 
-## Running the application
+The Python packages PLY, Matplotlib, and NumPy are declared in `requirements.txt`.
+Tkinter is part of the Python installation and cannot be installed with `pip`.
 
-Using Make:
+### Installing Python and Tkinter
+
+Official installers from [python.org](https://www.python.org/downloads/) normally
+include Tkinter.
+
+On macOS with Homebrew, install Python and the matching Tkinter formula. For the
+current Homebrew Python 3.14 formula:
+
+```bash
+brew install python python-tk@3.14
+```
+
+If Homebrew installs a different Python minor version, use the same version suffix
+for `python-tk`.
+
+On Debian or Ubuntu:
+
+```bash
+sudo apt install python3 python3-venv python3-tk
+```
+
+To select a specific interpreter, pass it to Make:
+
+```bash
+make setup PYTHON=python3.12
+```
+
+## Setup and execution
+
+On macOS or Linux, create the local `venv` environment and install the declared
+dependencies:
+
+```bash
+make setup
+```
+
+### Python virtual environment
+
+The setup command creates a local Python virtual environment in `venv/` and installs
+the packages from `requirements.txt`. This directory is excluded from Git and should
+not be committed.
+
+The Make commands use the environment automatically, so activation is not required
+for `make run`. To activate it manually on macOS or Linux:
+
+```bash
+source venv/bin/activate
+```
+
+On Windows PowerShell:
+
+```powershell
+venv\Scripts\Activate.ps1
+```
+
+When finished, leave the environment with:
+
+```bash
+deactivate
+```
+
+Start the application:
 
 ```bash
 make run
 ```
 
-Or run it directly:
+On Windows PowerShell, use the equivalent commands without Make:
 
-```bash
-python3 src/main.py
+```powershell
+py -3.10 -m venv venv
+venv\Scripts\python -m pip install -r requirements.txt
+venv\Scripts\python src\main.py
 ```
 
 After the application starts, select a mission-log text file. The application parses
 the file and displays the available mission data and analyses. Invalid entries are
 reported in a dialog.
 
-Additional Make targets:
+To remove generated Python and PLY files without deleting the virtual environment:
 
 ```bash
 make clean
-make help
 ```
 
 ## Credits

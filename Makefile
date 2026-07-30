@@ -1,28 +1,37 @@
-# Makefile para proyecto Python
+# Project configuration
+PYTHON ?= python3
+VENV_DIR ?= venv
+VENV_PYTHON := $(VENV_DIR)/bin/python
+INSTALL_STAMP := $(VENV_DIR)/.requirements-installed
+MAIN_FILE := src/main.py
+CACHE_ENV := MPLCONFIGDIR=$(VENV_DIR)/.matplotlib XDG_CACHE_HOME=$(VENV_DIR)/.cache
 
-# Variables
-PYTHON = python3
-MAIN_FILE = src/main.py
+.PHONY: setup run clean help
 
-# Comandos principales
-.PHONY: run clean help
+setup: $(INSTALL_STAMP)
+	@echo "Environment ready."
 
-# Ejecutar la aplicación
-run:
-	@echo "Ejecutando aplicación..."
-	$(PYTHON) $(MAIN_FILE)
+$(VENV_PYTHON):
+	$(PYTHON) -m venv $(VENV_DIR)
 
-# Limpiar archivos temporales
+$(INSTALL_STAMP): $(VENV_PYTHON) requirements.txt
+	$(VENV_PYTHON) -m pip install -r requirements.txt
+	@touch $(INSTALL_STAMP)
+
+run: setup
+	@echo "Starting Space Mission Log..."
+	$(CACHE_ENV) $(VENV_PYTHON) $(MAIN_FILE)
+
 clean:
-	@echo "Limpiando archivos temporales..."
-	find . -type f -name "*.pyc" -delete
-	find . -type d -name "__pycache__" -delete
-	find . -type f -name "parser.out" -delete
-	find . -type f -name "parsetab.py" -delete
+	@echo "Cleaning temporary files..."
+	find src -type f -name "*.pyc" -delete
+	find src -type d -name "__pycache__" -delete
+	find src -type f -name "parser.out" -delete
+	find src -type f -name "parsetab.py" -delete
 
-# Mostrar ayuda
 help:
-	@echo "Comandos disponibles:"
-	@echo "  make run   - Ejecutar la aplicación"
-	@echo "  make clean - Limpiar archivos temporales"
-	@echo "  make help  - Mostrar esta ayuda"
+	@echo "Available commands:"
+	@echo "  make setup  - Create the virtual environment and install dependencies"
+	@echo "  make run    - Set up and start the application"
+	@echo "  make clean  - Remove generated Python and PLY files"
+	@echo "  make help   - Show this help"
